@@ -2,7 +2,7 @@
   "name": "niell-finance-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Android wrapper for Niell Finance",
+  "description": "App wrapper for My Finance",
   "scripts": {
     "android:sync": "cap sync android"
   }
