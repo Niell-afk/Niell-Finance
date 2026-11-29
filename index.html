@@ -358,6 +358,19 @@ body > #dialogbackdrop .dialog-box{
 .nav button{line-height:1.35}
 .nav button .nav-label{white-space:normal}
 @media(max-width:680px){.nav-group-label{display:none}.page-intro{margin-bottom:14px;padding-bottom:12px}.page-intro h2{font-size:19px}.page-intro p{font-size:12px}}
+
+/* Fix sidebar overflow so Daily Wisdom remains fully readable */
+@media(min-width:681px){
+  .side{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(91,145,225,.35) transparent}
+  .daily-wisdom{flex:0 0 auto;margin-top:28px;overflow:visible}
+  .daily-wisdom blockquote,.wisdom-intro,.wisdom-author,.wisdom-source{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:680px){
+  .side{overflow:visible;height:auto}
+  .daily-wisdom{margin-top:12px;overflow:visible}
+  .daily-wisdom blockquote,.wisdom-intro,.wisdom-author,.wisdom-source{white-space:normal;overflow-wrap:anywhere}
+}
+
 </style>
 </head>
 <body>
