@@ -1129,14 +1129,14 @@ async function deleteGoal(id){
 async function nfTransactionForm(tx){
  return new Promise(resolve=>{
   const backdrop=el('dialogbackdrop'),form=el('dialogform'),input=el('dialoginput');
-  const currentWallet=wallets.find(w=>w.id===tx.source_wallet_id)||wallets[0];
+  const currentWallet=wallets.find(w=>String(w.id)===String(transactionWalletId(tx)));
   const dateValue=String(tx.date||'').slice(0,10);
   el('dialogtitle').textContent='Edit transaksi';
   el('dialogmessage').textContent='Ubah detail transaksi dalam satu form.';
   input.classList.add('hidden');form.classList.remove('hidden');
   form.innerHTML=
    '<div class="dialog-field"><label for="edit-tx-type">Jenis transaksi</label><select id="edit-tx-type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>'+
-   '<div class="dialog-field"><label for="edit-tx-wallet">Dompet</label><select id="edit-tx-wallet">'+wallets.map(w=>'<option value="'+esc(w.id)+'">'+esc(w.name)+'</option>').join('')+'</select></div>'+
+   '<div class="dialog-field"><label for="edit-tx-wallet">Dompet</label><select id="edit-tx-wallet">'+(currentWallet?'':'<option value="">Pilih dompet untuk transaksi ini</option>')+wallets.map(w=>'<option value="'+esc(w.id)+'">'+esc(w.name)+'</option>').join('')+'</select></div>'+
    '<div class="dialog-field wide"><label for="edit-tx-name">Nama transaksi</label><input id="edit-tx-name" maxlength="100" value="'+esc(tx.name||'')+'"></div>'+
    '<div class="dialog-field"><label for="edit-tx-amount">Nominal (Rp)</label><input id="edit-tx-amount" type="number" min="1" step="1" value="'+Number(tx.amount||0)+'"></div>'+
    '<div class="dialog-field"><label for="edit-tx-date">Tanggal</label><input id="edit-tx-date" type="date" value="'+esc(dateValue)+'"></div>'+
@@ -1144,7 +1144,7 @@ async function nfTransactionForm(tx){
   el('edit-tx-type').value=tx.type==='income'?'income':'expense';
    fillTransactionCategories(el('edit-tx-category'),el('edit-tx-type').value,tx.category||'Lainnya',true);
    el('edit-tx-type').addEventListener('change',()=>fillTransactionCategories(el('edit-tx-category'),el('edit-tx-type').value));
-  el('edit-tx-wallet').value=currentWallet.id;
+  el('edit-tx-wallet').value=currentWallet?.id||'';
   el('dialogcancel').classList.remove('hidden');el('dialogok').textContent='Simpan';
   backdrop.classList.add('open');
   const finish=value=>{
