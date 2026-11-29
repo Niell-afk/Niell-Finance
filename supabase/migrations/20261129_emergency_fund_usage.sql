@@ -15,7 +15,17 @@ create policy "Users can view own emergency fund activity"
 on public.emergency_fund_activity for select
 to authenticated using (auth.uid() = user_id);
 
-grant select on public.emergency_fund_activity to authenticated;
+drop policy if exists "Users can insert own emergency fund activity" on public.emergency_fund_activity;
+create policy "Users can insert own emergency fund activity"
+on public.emergency_fund_activity for insert
+to authenticated with check (auth.uid() = user_id);
+
+drop policy if exists "Users can update own emergency fund activity" on public.emergency_fund_activity;
+create policy "Users can update own emergency fund activity"
+on public.emergency_fund_activity for update
+to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+grant select, insert, update on public.emergency_fund_activity to authenticated;
 
 create or replace function public.use_emergency_fund(
   p_amount numeric,
