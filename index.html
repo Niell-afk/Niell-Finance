@@ -1025,7 +1025,8 @@ async function enablePushNotifications(){
   checkFinancialNotifications();
  }catch(error){
   console.error('Push subscription error:',error);
-  const message=error.name==='NotAllowedError'?'Izin notifikasi ditolak. Ubah izin situs menjadi Izinkan di pengaturan browser.':/push service|registration failed/i.test(error.message||'')?'Layanan push browser sedang gagal merespons. Pastikan internet stabil, tutup lalu buka kembali aplikasi, kemudian coba aktifkan lagi.':(error.message||'Gagal mengaktifkan notifikasi.');
+  const rawError=String(error?.message||error||'Unknown error');
+  const message=error.name==='NotAllowedError'?'Izin notifikasi ditolak. Ubah izin situs menjadi Izinkan di pengaturan browser.':error.name==='AbortError'||/push service|registration failed/i.test(rawError)?'Diagnostik push: '+(error.name||'Error')+' — '+rawError:'Gagal mengaktifkan notifikasi: '+(error.name?error.name+' — ':'')+rawError;
   renderPushStatus(false,message);
  }
  finally{toggle.disabled=false}
