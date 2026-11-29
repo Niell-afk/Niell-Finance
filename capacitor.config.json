@@ -1,6 +1,6 @@
 {
   "appId": "com.niellfinance.app",
-  "appName": "Niell Finance",
+  "appName": "My Finance",
   "webDir": "www",
   "server": {
     "url": "https://niell-afk.github.io/Niell-Finance/",
