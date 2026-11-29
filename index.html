@@ -452,6 +452,8 @@ body > #dialogbackdrop .dialog-box{
 <p><button id="addemdeposit">Tambah setoran</button> <span id="emdepositmsg" class="muted"></span></p>
 </div>
 <div class="section card"><h3>Progress dana darurat</h3><div id="emview" class="muted">Belum ada data.</div></div>
+<div class="section card"><h3>Gunakan dana darurat</h3><p class="muted">Pemakaian mengurangi saldo dana darurat dan tersimpan di riwayat. Catat transaksi pengeluaran secara terpisah jika ingin masuk laporan pengeluaran.</p><div class="formgrid"><div><label for="emuseamount">Nominal digunakan (Rp)</label><input id="emuseamount" type="number" min="1" step="1" placeholder="Contoh: 150000"></div><div><label for="emusedate">Tanggal pemakaian</label><input id="emusedate" type="date"></div><div class="wide"><label for="emusenote">Keperluan</label><input id="emusenote" maxlength="120" placeholder="Contoh: Biaya berobat"></div></div><p><button id="useemergency">Catat pemakaian</button> <span id="emusemsg" class="muted"></span></p></div>
+<div class="section card"><h3>Riwayat pemakaian dana darurat</h3><div id="emusehistory" class="tablewrap">Belum ada pemakaian.</div></div>
 </section>
 <section id="debts" class="page hidden">
 <div class="grid" id="debt-summary">
@@ -533,7 +535,7 @@ const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const monthLabel=()=>new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date());
 const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
 const el=id=>document.getElementById(id);
-let debtRecords=[], walletTransfers=[], futureSavingsActivity=[];
+let debtRecords=[], walletTransfers=[], futureSavingsActivity=[], emergencyUsageActivity=[];
 let user=null, wallets=[], transactions=[], goals=[], investments=[], emergency=null, emergencyDepositTracking={month_key:'',monthly_deposited:0}, monthlyAllocation=null, monthlyAllocations=[], categoryBudgets=[], budgetAlertHistory=[], budgetAlertStates={}, budgetAlertSaving=false, recurringTransactions=[], authMode='login', booting=false;
 const allocationDefaults=[{name:'Kebutuhan',amount:350000},{name:'Tabungan',amount:350000},{name:'Tagihan',amount:250000},{name:'Dana darurat',amount:200000},{name:'Keluarga',amount:200000},{name:'Hiburan',amount:150000}];
 let salaryPlan={total:1500000,mode:'fixed',items:allocationDefaults.map(x=>({...x}))};
@@ -606,14 +608,16 @@ async function loadAll(){
 ]);
  if(w.error||t.error||g.error||i.error||e.error||ma.error){msg('welcome','Gagal memuat data: '+(w.error?.message||t.error?.message||g.error?.message||i.error?.message||e.error?.message||ma.error?.message));return}
  wallets=w.data||[];transactions=t.data||[];goals=g.data||[];investments=i.data||[];emergency=e.data||null;monthlyAllocations=ma.data||[];monthlyAllocation=monthlyAllocations.find(x=>x.month_key===monthKey())||null;
-  const [transferResult,futureActivityResult]=await Promise.all([
+  const [transferResult,futureActivityResult,emergencyUsageResult]=await Promise.all([
    db.from('wallet_transfers').select('*').order('transfer_date',{ascending:false}).order('created_at',{ascending:false}),
-   db.from('future_savings_activity').select('*').order('activity_date',{ascending:false}).order('created_at',{ascending:false})
+   db.from('future_savings_activity').select('*').order('activity_date',{ascending:false}).order('created_at',{ascending:false}),
+   db.from('emergency_fund_activity').select('*').eq('user_id',user.id).order('activity_date',{ascending:false}).order('created_at',{ascending:false})
   ]);
-  walletTransfers=transferResult.data||[];futureSavingsActivity=futureActivityResult.data||[];
+  walletTransfers=transferResult.data||[];futureSavingsActivity=futureActivityResult.data||[];emergencyUsageActivity=emergencyUsageResult.data||[];
   render();
   if(transferResult.error)msg('transfermsg','Aktifkan fitur transfer dulu dengan menjalankan SQL migration di folder supabase/migrations pada GitHub.');
   if(futureActivityResult.error)msg('futureusemsg','Aktifkan riwayat penggunaan dengan menjalankan SQL migration future savings di Supabase.');
+  if(emergencyUsageResult.error)msg('emusemsg','Aktifkan fitur pemakaian dengan menjalankan SQL migration dana darurat di Supabase.');
 }
 function transactionWalletId(t){return t.source_wallet_id||t.wallet_id||t.destination_wallet_id||''}
 function transactionWalletName(t){const id=transactionWalletId(t),wallet=wallets.find(w=>String(w.id)===String(id));return wallet?.name||t.wallet_name||t.wallet||'Dompet dihapus'}
@@ -942,7 +946,7 @@ async function boot(session){
 }
 
 el('backupdata').onclick=()=>{
- const backup={app:'Niell Finance',version:1,created_at:new Date().toISOString(),data:{wallets,transactions,goals,investments,emergency,monthlyAllocations,futureSavingsActivity,metadata:{salary_allocation:user.user_metadata?.salary_allocation||null,category_budgets:categoryBudgets,budget_alert_history:budgetAlertHistory,budget_alert_states:budgetAlertStates,recurring_transactions:recurringTransactions}}};
+ const backup={app:'Niell Finance',version:1,created_at:new Date().toISOString(),data:{wallets,transactions,goals,investments,emergency,monthlyAllocations,futureSavingsActivity,emergencyUsageActivity,metadata:{salary_allocation:user.user_metadata?.salary_allocation||null,category_budgets:categoryBudgets,budget_alert_history:budgetAlertHistory,budget_alert_states:budgetAlertStates,recurring_transactions:recurringTransactions}}};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='niell-finance-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  msg('backupmsg','Backup berhasil dibuat. Simpan file JSON di tempat aman.');
@@ -960,6 +964,7 @@ el('restorefile').onchange=async ev=>{
   await upsertRows('investments',d.investments);
   await upsertRows('monthly_savings_allocations',d.monthlyAllocations,'user_id,month_key');
    if(Array.isArray(d.futureSavingsActivity))await upsertRows('future_savings_activity',d.futureSavingsActivity);
+   if(Array.isArray(d.emergencyUsageActivity))await upsertRows('emergency_fund_activity',d.emergencyUsageActivity);
   if(d.emergency){const {error}=await db.from('emergency_fund').upsert({...d.emergency,user_id:user.id},{onConflict:'user_id'});if(error)throw new Error('Dana darurat: '+error.message)}
   const m=d.metadata||{},metadata={...user.user_metadata};
   for(const key of ['salary_allocation','category_budgets','budget_alert_history','budget_alert_states','recurring_transactions'])if(m[key]!==undefined)metadata[key]=m[key];
@@ -1021,7 +1026,7 @@ window.removeDebtRecord=async id=>{
  debtRecords=debtRecords.filter(x=>x.id!==id);await saveDebtRecords('Catatan berhasil dihapus.');
 };
 el('debt-filter').onchange=renderDebts;
-el('date').value=new Date().toISOString().slice(0,10);el('debt-date').value=new Date().toISOString().slice(0,10);el('transferdate').value=new Date().toISOString().slice(0,10);el('futureusedate').value=new Date().toISOString().slice(0,10);
+el('date').value=new Date().toISOString().slice(0,10);el('debt-date').value=new Date().toISOString().slice(0,10);el('transferdate').value=new Date().toISOString().slice(0,10);el('futureusedate').value=new Date().toISOString().slice(0,10);el('emusedate').value=new Date().toISOString().slice(0,10);
 fillTransactionCategories(el('category'),el('type').value);
 fillTransactionCategories(el('reccategory'),el('rectype').value);
 el('type').addEventListener('change',()=>fillTransactionCategories(el('category'),el('type').value));
@@ -1317,6 +1322,22 @@ function renderEmergency(){
  const history=deposits.length?'<div class="section"><h4>Riwayat setoran</h4>'+deposits.map(x=>'<div class="card" style="margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><strong>'+money(x.amount)+'</strong><div class="muted">'+esc(x.date||'Tanggal tidak tersedia')+'</div></div><div><button class="ghost" onclick="editEmergencyDeposit(\''+esc(x.id)+'\')">Koreksi</button> <button class="ghost" onclick="deleteEmergencyDeposit(\''+esc(x.id)+'\')">Hapus</button></div></div>').join('')+'</div>':'<p class="muted">Belum ada riwayat setoran baru. Setoran lama tetap masuk dalam saldo awal.</p>';
  el('emview').innerHTML='<div class="muted">Progress setoran bulan ini</div><strong>'+money(deposited)+' / '+money(monthly)+'</strong><p>'+monthlyPct.toFixed(1)+'% dari alokasi bulanan</p><div class="goal-progress"><span style="width:'+monthlyPct+'%"></span></div><p>'+monthlyStatus+'</p>'+targetStatus+'<p class="muted">Total dana terkumpul tersimpan terpisah dari setoran bulan ini.</p>'+history;
 }
+ el('emusehistory').innerHTML=emergencyUsageActivity.length?'<table class="table"><thead><tr><th>Tanggal</th><th>Keperluan</th><th>Nominal</th></tr></thead><tbody>'+emergencyUsageActivity.map(x=>'<tr><td>'+esc(x.activity_date||'')+'</td><td>'+esc(x.note||'Pemakaian dana darurat')+'</td><td class="neg">-'+money(x.amount)+'</td></tr>').join('')+'</tbody></table>':'Belum ada pemakaian dana darurat.';
+}
+el('useemergency').onclick=async()=>{
+ const amount=Number(el('emuseamount').value),date=el('emusedate').value,note=el('emusenote').value.trim(),balance=Number(emergency?.current||0);
+ if(!Number.isFinite(amount)||amount<=0||!date){msg('emusemsg','Isi nominal dan tanggal dengan benar.');return}
+ if(amount>balance){msg('emusemsg','Saldo dana darurat tidak mencukupi. Saldo saat ini '+money(balance)+'.');return}
+ const btn=el('useemergency');btn.disabled=true;
+ try{
+  const {error}=await db.rpc('use_emergency_fund',{p_amount:amount,p_date:date,p_note:note||null});
+  if(error)throw error;
+  el('emuseamount').value='';el('emusenote').value='';
+  msg('emusemsg','Pemakaian berhasil dicatat. Saldo dana darurat sudah dikurangi.');
+  await loadAll();
+ }catch(error){msg('emusemsg','Gagal mencatat pemakaian: '+(error.message||'Terjadi kesalahan'))}
+ finally{btn.disabled=false}
+};
 db.auth.getSession().then(({data})=>{if(data.session)boot(data.session)});
 db.auth.onAuthStateChange((_event,session)=>{if(session&&!user)boot(session)});
 </script>
