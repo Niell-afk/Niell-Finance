@@ -359,16 +359,17 @@ body > #dialogbackdrop .dialog-box{
 .nav button .nav-label{white-space:normal}
 @media(max-width:680px){.nav-group-label{display:none}.page-intro{margin-bottom:14px;padding-bottom:12px}.page-intro h2{font-size:19px}.page-intro p{font-size:12px}}
 
-/* Fix sidebar overflow so Daily Wisdom remains fully readable */
+/* Keep Daily Wisdom fully visible; let the navigation area scroll */
 @media(min-width:681px){
-  .side{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(91,145,225,.35) transparent}
-  .daily-wisdom{flex:0 0 auto;margin-top:28px;overflow:visible}
-  .daily-wisdom blockquote,.wisdom-intro,.wisdom-author,.wisdom-source{white-space:normal;overflow-wrap:anywhere}
+  .side{display:flex!important;flex-direction:column!important;height:100vh!important;min-height:0!important;overflow:hidden!important}
+  .side>.nav{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;scrollbar-color:rgba(91,145,225,.35) transparent}
+  .side>.daily-wisdom{display:block!important;flex:0 0 auto!important;min-height:max-content!important;height:auto!important;margin:14px 0 0!important;overflow:visible!important}
+  .daily-wisdom .wisdom-intro,.daily-wisdom blockquote,.daily-wisdom .wisdom-author,.daily-wisdom .wisdom-source{display:block!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
 }
 @media(max-width:680px){
-  .side{overflow:visible;height:auto}
-  .daily-wisdom{margin-top:12px;overflow:visible}
-  .daily-wisdom blockquote,.wisdom-intro,.wisdom-author,.wisdom-source{white-space:normal;overflow-wrap:anywhere}
+  .side{display:block!important;height:auto!important;overflow:visible!important}
+  .side>.daily-wisdom{display:block!important;height:auto!important;min-height:0!important;margin:12px 0 0!important;overflow:visible!important}
+  .daily-wisdom .wisdom-intro,.daily-wisdom blockquote,.daily-wisdom .wisdom-author,.daily-wisdom .wisdom-source{display:block!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
 }
 
 </style>
