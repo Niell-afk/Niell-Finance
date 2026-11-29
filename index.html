@@ -372,6 +372,8 @@ body > #dialogbackdrop .dialog-box{
   .daily-wisdom .wisdom-intro,.daily-wisdom blockquote,.daily-wisdom .wisdom-author,.daily-wisdom .wisdom-source{display:block!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
 }
 
+
+.notify-card{padding:22px}.notify-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.notify-heading h3{margin:0 0 7px}.notify-heading p{margin:0;max-width:620px;line-height:1.55}.notify-status{flex:none;padding:6px 11px;border:1px solid rgba(255,113,140,.22);border-radius:30px;background:rgba(255,113,140,.09);color:#ff9aaa;font-size:12px;font-weight:700}.notify-status.is-active{border-color:rgba(53,214,160,.25);background:rgba(53,214,160,.1);color:#65e2b5}.notify-control{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px;border:1px solid rgba(107,139,190,.16);border-radius:15px;background:rgba(8,17,32,.55)}.notify-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(79,145,255,.14);color:#79adff;font-size:25px}.notify-copy{display:grid;gap:4px;flex:1;min-width:0}.notify-copy strong{font-size:14px}.notify-copy span{font-size:12px;color:var(--muted)}.notify-switch{position:relative;display:block;width:48px;height:28px;margin:0;flex:none}.notify-switch input{position:absolute;opacity:0;width:1px;height:1px}.notify-switch span{position:absolute;inset:0;border-radius:30px;background:#34445e;transition:.2s;cursor:pointer}.notify-switch span:before{content:"";position:absolute;width:20px;height:20px;left:4px;top:4px;border-radius:50%;background:#fff;transition:.2s}.notify-switch input:checked+span{background:#347fe9}.notify-switch input:checked+span:before{transform:translateX(20px)}.notify-switch input:focus-visible+span{outline:2px solid #80b4ff;outline-offset:3px}.notify-message{margin-top:12px;color:var(--muted);font-size:12px;min-height:16px}.notify-preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.notify-preferences label{display:flex;align-items:center;gap:9px;margin:0;padding:12px;border:1px solid rgba(107,139,190,.14);border-radius:11px;background:rgba(8,17,32,.35);color:#c8d6eb}.notify-preferences input{width:16px;min-width:16px;accent-color:#4f91ff}@media(max-width:600px){.notify-heading{display:block}.notify-status{display:inline-block;margin-top:12px}.notify-control{padding:13px}.notify-preferences{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -531,7 +533,8 @@ body > #dialogbackdrop .dialog-box{
  <section id="settings" class="page hidden">
 <div class="page-intro"><div><h2>Pengaturan</h2><p>Kelola akun serta buat atau pulihkan salinan data.</p></div></div>
 
-<div class="card"><h3>Notifikasi & suara</h3><p class="muted">Pilih pengingat yang ingin muncul. Notifikasi hanya dikirim saat ada hal yang perlu diperhatikan.</p><div class="section" style="display:grid;gap:12px"><label><input id="notify-bills" type="checkbox" style="width:auto"> Pengingat tagihan rutin yang belum dicatat bulan ini</label><label><input id="notify-goals" type="checkbox" style="width:auto"> Target tabungan tercapai</label><label><input id="notify-debts" type="checkbox" style="width:auto"> Utang mendekati atau melewati jatuh tempo</label><label><input id="notify-budget" type="checkbox" style="width:auto"> Batas pengeluaran bulanan (80% dan saat terlewati)</label><label><input id="notify-sound" type="checkbox" style="width:auto"> Bunyi notifikasi</label></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="save-notify-settings" type="button">Simpan pengaturan</button><button class="ghost" id="enable-browser-notifications" type="button">Aktifkan izin notifikasi</button><button class="ghost" id="enable-push-notifications" type="button">Aktifkan notifikasi perangkat</button><button class="ghost" id="test-push-notification" type="button">Tes notifikasi push</button><button class="ghost" id="test-notification-sound" type="button">Tes suara</button></div><div id="notify-settings-msg" class="muted" style="margin-top:8px"></div><p class="muted" style="font-size:12px;margin-top:10px">Pengingat dicek saat Niell Finance dibuka. Izin browser diperlukan agar notifikasi bisa muncul di luar halaman.</p></div></div><div class="card"><h3>Pengaturan akun</h3><p class="muted">Informasi akun yang sedang digunakan.</p><div class="notice" id="accountinfo">Memuat akun...</div><div class="section"><h3>Nama tampilan</h3><p class="muted">Nama ini muncul di sapaan dashboard. Username login tetap sama.</p><div class="row"><div><label for="displaynameinput">Nama tampilan baru</label><input id="displaynameinput" maxlength="32" placeholder="Contoh: Niell"></div><div style="flex:0 0 auto"><button id="savedisplayname" type="button">Simpan nama</button></div></div><div id="displaynamemsg" class="muted" style="margin-top:8px"></div></div><p class="muted">Pengaturan alokasi gaji bisa diubah langsung dari Dashboard. Data transaksi dan tabungan tersimpan melalui akun Supabase.</p><div class="section"><h3>Backup & Restore</h3><p class="muted">Backup menyimpan salinan data akun ke file JSON. Restore menggabungkan data ke akun ini dan tidak menghapus data yang sudah ada.</p><button id="backupdata">Unduh backup JSON</button> <label class="ghost" style="display:inline-block;padding:10px 14px;border-radius:9px;cursor:pointer">Pilih file backup<input id="restorefile" type="file" accept=".json,application/json" style="display:none"></label><div id="backupmsg" class="muted" style="margin-top:8px"></div></div><div class="section"><h3>Laporan PDF</h3><div class="formgrid"><div><label>Bulan mulai</label><input id="reportfrom" type="month"></div><div><label>Bulan akhir</label><input id="reportto" type="month"></div></div><button id="exportpdf" style="margin-top:12px">Buat laporan PDF</button><div id="pdfmsg" class="muted"></div></div><div class="section"><h3>Keamanan akun</h3><div class="formgrid"><div><label>Password saat ini</label><input id="currentpass" type="password" autocomplete="current-password"></div><div><label>Password baru</label><input id="newpass" type="password" autocomplete="new-password"></div><div><label>Konfirmasi password baru</label><input id="confirmpass" type="password" autocomplete="new-password"></div></div><button id="changepassword" style="margin-top:12px">Ganti password</button><div id="passwordmsg" class="muted" style="margin-top:8px"></div></div><button class="ghost" id="settingslogout">Keluar dari akun</button></div>
+<div class="card notify-card"><div class="notify-heading"><div><h3>Notifikasi perangkat</h3><p class="muted">Aktifkan agar pengingat Niell Finance bisa muncul di perangkat ini, termasuk saat aplikasi tidak sedang dibuka.</p></div><span id="notify-status-pill" class="notify-status">Memeriksa…</span></div><div class="notify-control"><div class="notify-symbol">♧</div><div class="notify-copy"><strong id="notify-toggle-title">Izin notifikasi</strong><span id="notify-toggle-desc">Memeriksa status perangkat…</span></div><label class="notify-switch" aria-label="Aktifkan notifikasi"><input id="push-notification-toggle" type="checkbox"><span></span></label></div><div id="notify-settings-msg" class="notify-message" role="status" aria-live="polite"></div></div>
+<div class="card"><h3>Preferensi pengingat</h3><p class="muted">Pilih jenis pengingat keuangan yang ingin diterima.</p><div class="notify-preferences"><label><input id="notify-bills" type="checkbox"> Tagihan rutin belum dicatat</label><label><input id="notify-goals" type="checkbox"> Target tabungan tercapai</label><label><input id="notify-debts" type="checkbox"> Utang mendekati atau melewati jatuh tempo</label><label><input id="notify-budget" type="checkbox"> Batas pengeluaran bulanan (80% dan saat terlewati)</label><label><input id="notify-sound" type="checkbox"> Bunyi notifikasi</label></div><button id="save-notify-settings" type="button" style="margin-top:16px">Simpan preferensi</button></div><div class="card"><h3>Pengaturan akun</h3><p class="muted">Informasi akun yang sedang digunakan.</p><div class="notice" id="accountinfo">Memuat akun...</div><div class="section"><h3>Nama tampilan</h3><p class="muted">Nama ini muncul di sapaan dashboard. Username login tetap sama.</p><div class="row"><div><label for="displaynameinput">Nama tampilan baru</label><input id="displaynameinput" maxlength="32" placeholder="Contoh: Niell"></div><div style="flex:0 0 auto"><button id="savedisplayname" type="button">Simpan nama</button></div></div><div id="displaynamemsg" class="muted" style="margin-top:8px"></div></div><p class="muted">Pengaturan alokasi gaji bisa diubah langsung dari Dashboard. Data transaksi dan tabungan tersimpan melalui akun Supabase.</p><div class="section"><h3>Backup & Restore</h3><p class="muted">Backup menyimpan salinan data akun ke file JSON. Restore menggabungkan data ke akun ini dan tidak menghapus data yang sudah ada.</p><button id="backupdata">Unduh backup JSON</button> <label class="ghost" style="display:inline-block;padding:10px 14px;border-radius:9px;cursor:pointer">Pilih file backup<input id="restorefile" type="file" accept=".json,application/json" style="display:none"></label><div id="backupmsg" class="muted" style="margin-top:8px"></div></div><div class="section"><h3>Laporan PDF</h3><div class="formgrid"><div><label>Bulan mulai</label><input id="reportfrom" type="month"></div><div><label>Bulan akhir</label><input id="reportto" type="month"></div></div><button id="exportpdf" style="margin-top:12px">Buat laporan PDF</button><div id="pdfmsg" class="muted"></div></div><div class="section"><h3>Keamanan akun</h3><div class="formgrid"><div><label>Password saat ini</label><input id="currentpass" type="password" autocomplete="current-password"></div><div><label>Password baru</label><input id="newpass" type="password" autocomplete="new-password"></div><div><label>Konfirmasi password baru</label><input id="confirmpass" type="password" autocomplete="new-password"></div></div><button id="changepassword" style="margin-top:12px">Ganti password</button><div id="passwordmsg" class="muted" style="margin-top:8px"></div></div><button class="ghost" id="settingslogout">Keluar dari akun</button></div>
 </section>
 </main></div>
 
@@ -978,31 +981,59 @@ async function saveNotificationSettings(){notificationPrefs={bills:el('notify-bi
 el('save-notify-settings').onclick=saveNotificationSettings;
 const VAPID_PUBLIC_KEY='BEoYd4Fl1dRFA4gVTWYsc0hT67SP0osAPcrcwaxKTbFIvvgNgvj7Z22C9x9g1UhrLo_hB1n4n7sxv1gSmbjhC7w';
 function urlBase64ToUint8Array(base64String){const padding='='.repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base64);return Uint8Array.from([...raw].map(ch=>ch.charCodeAt(0)))}
-async function enablePushNotifications(){
- if(!user){msg('notify-settings-msg','Login terlebih dahulu.');return}
- if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){msg('notify-settings-msg','Browser ini belum mendukung push notification.');return}
- if(!window.isSecureContext){msg('notify-settings-msg','Push notification memerlukan HTTPS.');return}
- const permission=await Notification.requestPermission();
- if(permission!=='granted'){msg('notify-settings-msg','Izin notifikasi belum diberikan.');return}
+function renderPushStatus(active,detail){
+ const toggle=el('push-notification-toggle'),pill=el('notify-status-pill');
+ toggle.checked=!!active;
+ el('notify-toggle-title').textContent=active?'Notifikasi aktif':'Notifikasi nonaktif';
+ el('notify-toggle-desc').textContent=detail||(active?'Pengingat akan dikirim ke perangkat ini.':'Aktifkan untuk menerima pengingat keuangan.');
+ pill.textContent=active?'Aktif':'Nonaktif';
+ pill.classList.toggle('is-active',!!active);
+}
+async function refreshPushStatus(){
  try{
+  if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){renderPushStatus(false,'Browser ini belum mendukung push notification.');return}
+  const registration=await navigator.serviceWorker.ready;
+  const subscription=await registration.pushManager.getSubscription();
+  renderPushStatus(!!subscription&&Notification.permission==='granted',Notification.permission==='denied'?'Izin diblokir di pengaturan browser.':undefined);
+ }catch(error){renderPushStatus(false,'Status notifikasi belum bisa diperiksa.')}
+}
+async function enablePushNotifications(){
+ const toggle=el('push-notification-toggle');toggle.disabled=true;
+ try{
+  if(!user)throw new Error('Login terlebih dahulu.');
+  if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw new Error('Browser ini belum mendukung notifikasi.');
+  if(!window.isSecureContext)throw new Error('Notifikasi memerlukan koneksi HTTPS.');
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted')throw new Error('Izin notifikasi belum diberikan.');
   const registration=await navigator.serviceWorker.ready;
   let subscription=await registration.pushManager.getSubscription();
   if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
   const sub=subscription.toJSON();
   const {error}=await db.from('push_subscriptions').upsert({user_id:user.id,endpoint:sub.endpoint,p256dh:sub.keys.p256dh,auth:sub.keys.auth,platform:/iPhone|iPad|iPod/i.test(navigator.userAgent)?'ios':'web',updated_at:new Date().toISOString()},{onConflict:'endpoint'});
   if(error)throw error;
-  msg('notify-settings-msg','Push notification aktif di perangkat ini.');
- }catch(error){console.error('Push subscription error:',error);msg('notify-settings-msg','Gagal mengaktifkan push: '+(error.message||'Periksa izin dan tabel push_subscriptions.'))}
+  renderPushStatus(true,'Notifikasi sudah aktif di perangkat ini.');
+  checkFinancialNotifications();
+ }catch(error){console.error('Push subscription error:',error);renderPushStatus(false,error.message||'Gagal mengaktifkan notifikasi.')}
+ finally{toggle.disabled=false}
 }
-el('enable-push-notifications').onclick=enablePushNotifications;
-el('test-push-notification').onclick=async()=>{
- if(!user){msg('notify-settings-msg','Login terlebih dahulu.');return}
- const {data,error}=await db.functions.invoke('send-push',{body:{title:'Tes Niell Finance',body:'Notifikasi push berhasil!',url:'/'}});
- if(error){msg('notify-settings-msg','Tes push gagal: '+error.message);return}
- msg('notify-settings-msg','Permintaan tes terkirim. Perangkat terdaftar: '+(data?.total??0)+', terkirim: '+(data?.sent??0)+'.');
-};
-el('enable-browser-notifications').onclick=async()=>{if(!('Notification'in window)){msg('notify-settings-msg','Browser ini belum mendukung notifikasi.');return}const p=await Notification.requestPermission();msg('notify-settings-msg',p==='granted'?'Izin notifikasi aktif.':'Izin notifikasi belum diberikan.');if(p==='granted')checkFinancialNotifications()};
-el('test-notification-sound').onclick=()=>{playNotificationTone();msg('notify-settings-msg','Tes suara dijalankan.')};
+async function disablePushNotifications(){
+ const toggle=el('push-notification-toggle');toggle.disabled=true;
+ try{
+  const registration=await navigator.serviceWorker.ready;
+  const subscription=await registration.pushManager.getSubscription();
+  if(subscription){
+   const endpoint=subscription.endpoint;
+   const {error}=await db.from('push_subscriptions').delete().eq('endpoint',endpoint).eq('user_id',user.id);
+   if(error)throw error;
+   await subscription.unsubscribe();
+  }
+  renderPushStatus(false,'Notifikasi dimatikan untuk perangkat ini.');
+ }catch(error){console.error('Push unsubscribe error:',error);renderPushStatus(true,'Gagal mematikan notifikasi: '+(error.message||'coba lagi.'))}
+ finally{toggle.disabled=false}
+}
+el('push-notification-toggle').addEventListener('change',event=>event.target.checked?enablePushNotifications():disablePushNotifications());
+refreshPushStatus();
+
 function checkFinancialNotifications(){if(!user)return;const today=new Date();today.setHours(0,0,0,0);const period=monthKey().slice(0,7);
  if(notificationPrefs.bills)recurringTransactions.filter(r=>r.type==='expense'&&String(r.category||'').toLowerCase()==='tagihan'&&r.last_month!==period).forEach(r=>sendFinancialNotification('bill-'+period+'-'+r.id,'Pengingat tagihan',r.name+' belum dicatat bulan ini · '+money(r.amount)));
  if(notificationPrefs.goals)goals.filter(g=>Number(g.target_amount)>0&&Number(g.current_amount)>=Number(g.target_amount)).forEach(g=>sendFinancialNotification('goal-'+g.id,'Target tercapai',g.name+' sudah mencapai '+money(g.target_amount)+'.'));
