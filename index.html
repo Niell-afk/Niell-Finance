@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f20">
-<meta name="description" content="Niell Finance — catat, kelola, dan pantau keuanganmu.">
+<meta name="description" content="My Finance — catat, kelola, dan pantau keuanganmu.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="./favicon.svg">
-<title>Niell Finance</title>
+<title>My Finance</title>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:#263550;--text:#eef4ff;--muted:#91a2bd;--blue:#4f8cff;--green:#35c995;--red:#ff7185}
@@ -20,7 +20,7 @@
 
 .dash-two{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:14px;margin-top:16px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.chart-svg{width:100%;height:220px;display:block;overflow:visible}.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.chart-key{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.goal-progress{height:9px;background:#263550;border-radius:20px;overflow:hidden;margin:12px 0}.goal-progress span{display:block;height:100%;background:linear-gradient(90deg,#4f8cff,#35c995);border-radius:20px}.spend-layout{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}.spend-donut{width:170px;height:170px;border-radius:50%;position:relative;display:grid;place-items:center}.spend-donut:after{content:"";position:absolute;width:108px;height:108px;background:var(--panel);border-radius:50%}.spend-center{z-index:1;text-align:center}.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.quick-actions button{background:var(--panel2);border:1px solid var(--line);text-align:left;min-height:68px}.quick-actions button span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:4px}.dash-section-title{margin:0 0 14px;font-size:17px}@media(max-width:900px){.dash-two{grid-template-columns:1fr}}@media(max-width:560px){.spend-layout{grid-template-columns:1fr;justify-items:center}.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-svg{height:180px}}
 
-/* Niell Finance visual refinement */
+/* My Finance visual refinement */
 :root{--bg:#070c18;--panel:#101a2d;--panel2:#17243b;--line:#263957;--text:#edf4ff;--muted:#91a3c2;--blue:#4f91ff;--green:#35d6a0;--red:#ff718c}
 body{background:radial-gradient(ellipse at 78% -12%,rgba(43,105,205,.18),transparent 38%),var(--bg);letter-spacing:.01em}
 .app{grid-template-columns:248px minmax(0,1fr)}
@@ -378,7 +378,7 @@ body > #dialogbackdrop .dialog-box{
 </head>
 <body>
 <div id="auth" class="card auth">
-<h1>Niell Finance</h1><p class="muted">Dashboard keuangan pribadi</p>
+<h1>My Finance</h1><p class="muted">Dashboard keuangan pribadi</p>
 <div class="auth-switch">
 <button id="showlogin" class="selected" type="button">Masuk</button>
 <button id="showsignup" class="unselected" type="button">Buat akun</button>
@@ -390,7 +390,7 @@ body > #dialogbackdrop .dialog-box{
 <p class="muted" style="font-size:12px">Username hanya boleh huruf, angka, dan garis bawah. Simpan password dengan aman.</p>
 </div>
 <div id="app" class="app hidden">
-<aside class="side"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 34V14h7l10 12V14h7v20h-7L15 22v12z" fill="currentColor"/><path d="M31 14l9-7v27h-7V17l-2 2z" fill="#9bc5ff"/></svg></span><span class="brand-copy"><strong>Niell Finance</strong><small>Plan · Track · Grow</small></span></div><div class="nav"><div class="nav-group-label">UTAMA</div>
+<aside class="side"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 34V14h7l10 12V14h7v20h-7L15 22v12z" fill="currentColor"/><path d="M31 14l9-7v27h-7V17l-2 2z" fill="#9bc5ff"/></svg></span><span class="brand-copy"><strong>My Finance</strong><small>Plan · Track · Grow</small></span></div><div class="nav"><div class="nav-group-label">UTAMA</div>
 <button class="active" data-page="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Dashboard</span></button><div class="nav-group-label">PENGELOLAAN</div><button data-page="transactions"><span class="nav-icon" aria-hidden="true">⇄</span><span class="nav-label">Transaksi</span></button><button data-page="wallets"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Dompet</span></button><button data-page="savings"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Tabungan</span></button><button data-page="future-savings"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Tabungan masa depan</span></button><button data-page="investments"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">Investasi</span></button><button data-page="emergency"><span class="nav-icon" aria-hidden="true">♡</span><span class="nav-label">Dana darurat</span></button><button data-page="debts"><span class="nav-icon" aria-hidden="true">⇄</span><span class="nav-label">Utang & Piutang</span></button><div class="nav-group-label">ANALISIS</div><button data-page="statistics"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label">Statistik</span></button><button data-page="calendar"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Kalender</span></button><div class="nav-group-label">LAINNYA</div><button data-page="settings"><span class="nav-icon" aria-hidden="true">☷</span><span class="nav-label">Pengaturan</span></button>
 </div>
 <div class="daily-wisdom" aria-live="polite">
@@ -533,14 +533,14 @@ body > #dialogbackdrop .dialog-box{
  <section id="settings" class="page hidden">
 <div class="page-intro"><div><h2>Pengaturan</h2><p>Kelola akun serta buat atau pulihkan salinan data.</p></div></div>
 
-<div class="card notify-card"><div class="notify-heading"><div><h3>Notifikasi perangkat</h3><p class="muted">Aktifkan agar pengingat Niell Finance bisa muncul di perangkat ini, termasuk saat aplikasi tidak sedang dibuka.</p></div><span id="notify-status-pill" class="notify-status">Memeriksa…</span></div><div class="notify-control"><div class="notify-symbol">♧</div><div class="notify-copy"><strong id="notify-toggle-title">Izin notifikasi</strong><span id="notify-toggle-desc">Memeriksa status perangkat…</span></div><label class="notify-switch" aria-label="Aktifkan notifikasi"><input id="push-notification-toggle" type="checkbox"><span></span></label></div><div id="notify-settings-msg" class="notify-message" role="status" aria-live="polite"></div></div>
-<div class="card"><h3>Preferensi pengingat</h3><p class="muted">Pilih jenis pengingat keuangan yang ingin diterima.</p><div class="notify-preferences"><label><input id="notify-bills" type="checkbox"> Tagihan rutin belum dicatat</label><label><input id="notify-goals" type="checkbox"> Target tabungan tercapai</label><label><input id="notify-debts" type="checkbox"> Utang mendekati atau melewati jatuh tempo</label><label><input id="notify-budget" type="checkbox"> Batas pengeluaran bulanan (80% dan saat terlewati)</label><label><input id="notify-sound" type="checkbox"> Bunyi notifikasi</label></div><button id="save-notify-settings" type="button" style="margin-top:16px">Simpan preferensi</button></div><div class="card"><h3>Pengaturan akun</h3><p class="muted">Informasi akun yang sedang digunakan.</p><div class="notice" id="accountinfo">Memuat akun...</div><div class="section"><h3>Nama tampilan</h3><p class="muted">Nama ini muncul di sapaan dashboard. Username login tetap sama.</p><div class="row"><div><label for="displaynameinput">Nama tampilan baru</label><input id="displaynameinput" maxlength="32" placeholder="Contoh: Niell"></div><div style="flex:0 0 auto"><button id="savedisplayname" type="button">Simpan nama</button></div></div><div id="displaynamemsg" class="muted" style="margin-top:8px"></div></div><p class="muted">Pengaturan alokasi gaji bisa diubah langsung dari Dashboard. Data transaksi dan tabungan tersimpan melalui akun Supabase.</p><div class="section"><h3>Backup & Restore</h3><p class="muted">Backup menyimpan salinan data akun ke file JSON. Restore menggabungkan data ke akun ini dan tidak menghapus data yang sudah ada.</p><button id="backupdata">Unduh backup JSON</button> <label class="ghost" style="display:inline-block;padding:10px 14px;border-radius:9px;cursor:pointer">Pilih file backup<input id="restorefile" type="file" accept=".json,application/json" style="display:none"></label><div id="backupmsg" class="muted" style="margin-top:8px"></div></div><div class="section"><h3>Laporan PDF</h3><div class="formgrid"><div><label>Bulan mulai</label><input id="reportfrom" type="month"></div><div><label>Bulan akhir</label><input id="reportto" type="month"></div></div><button id="exportpdf" style="margin-top:12px">Buat laporan PDF</button><div id="pdfmsg" class="muted"></div></div><div class="section"><h3>Keamanan akun</h3><div class="formgrid"><div><label>Password saat ini</label><input id="currentpass" type="password" autocomplete="current-password"></div><div><label>Password baru</label><input id="newpass" type="password" autocomplete="new-password"></div><div><label>Konfirmasi password baru</label><input id="confirmpass" type="password" autocomplete="new-password"></div></div><button id="changepassword" style="margin-top:12px">Ganti password</button><div id="passwordmsg" class="muted" style="margin-top:8px"></div></div><button class="ghost" id="settingslogout">Keluar dari akun</button></div>
+<div class="card notify-card"><div class="notify-heading"><div><h3>Notifikasi perangkat</h3><p class="muted">Aktifkan agar pengingat My Finance bisa muncul di perangkat ini, termasuk saat aplikasi tidak sedang dibuka.</p></div><span id="notify-status-pill" class="notify-status">Memeriksa…</span></div><div class="notify-control"><div class="notify-symbol">♧</div><div class="notify-copy"><strong id="notify-toggle-title">Izin notifikasi</strong><span id="notify-toggle-desc">Memeriksa status perangkat…</span></div><label class="notify-switch" aria-label="Aktifkan notifikasi"><input id="push-notification-toggle" type="checkbox"><span></span></label></div><div id="notify-settings-msg" class="notify-message" role="status" aria-live="polite"></div></div>
+<div class="card"><h3>Preferensi pengingat</h3><p class="muted">Pilih jenis pengingat keuangan yang ingin diterima.</p><div class="notify-preferences"><label><input id="notify-bills" type="checkbox"> Tagihan rutin belum dicatat</label><label><input id="notify-goals" type="checkbox"> Target tabungan tercapai</label><label><input id="notify-debts" type="checkbox"> Utang mendekati atau melewati jatuh tempo</label><label><input id="notify-budget" type="checkbox"> Batas pengeluaran bulanan (80% dan saat terlewati)</label><label><input id="notify-sound" type="checkbox"> Bunyi notifikasi</label></div><button id="save-notify-settings" type="button" style="margin-top:16px">Simpan preferensi</button></div><div class="card"><h3>Pengaturan akun</h3><p class="muted">Informasi akun yang sedang digunakan.</p><div class="notice" id="accountinfo">Memuat akun...</div><div class="section"><h3>Nama tampilan</h3><p class="muted">Nama ini muncul di sapaan dashboard. Username login tetap sama.</p><div class="row"><div><label for="displaynameinput">Nama tampilan baru</label><input id="displaynameinput" maxlength="32" placeholder="Contoh: Nama kamu"></div><div style="flex:0 0 auto"><button id="savedisplayname" type="button">Simpan nama</button></div></div><div id="displaynamemsg" class="muted" style="margin-top:8px"></div></div><p class="muted">Pengaturan alokasi gaji bisa diubah langsung dari Dashboard. Data transaksi dan tabungan tersimpan melalui akun Supabase.</p><div class="section"><h3>Backup & Restore</h3><p class="muted">Backup menyimpan salinan data akun ke file JSON. Restore menggabungkan data ke akun ini dan tidak menghapus data yang sudah ada.</p><button id="backupdata">Unduh backup JSON</button> <label class="ghost" style="display:inline-block;padding:10px 14px;border-radius:9px;cursor:pointer">Pilih file backup<input id="restorefile" type="file" accept=".json,application/json" style="display:none"></label><div id="backupmsg" class="muted" style="margin-top:8px"></div></div><div class="section"><h3>Laporan PDF</h3><div class="formgrid"><div><label>Bulan mulai</label><input id="reportfrom" type="month"></div><div><label>Bulan akhir</label><input id="reportto" type="month"></div></div><button id="exportpdf" style="margin-top:12px">Buat laporan PDF</button><div id="pdfmsg" class="muted"></div></div><div class="section"><h3>Keamanan akun</h3><div class="formgrid"><div><label>Password saat ini</label><input id="currentpass" type="password" autocomplete="current-password"></div><div><label>Password baru</label><input id="newpass" type="password" autocomplete="new-password"></div><div><label>Konfirmasi password baru</label><input id="confirmpass" type="password" autocomplete="new-password"></div></div><button id="changepassword" style="margin-top:12px">Ganti password</button><div id="passwordmsg" class="muted" style="margin-top:8px"></div></div><button class="ghost" id="settingslogout">Keluar dari akun</button></div>
 </section>
 </main></div>
 
 <div id="dialogbackdrop" class="dialog-backdrop" role="presentation">
  <div class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialogtitle">
-  <h3 id="dialogtitle">Niell Finance</h3>
+  <h3 id="dialogtitle">My Finance</h3>
   <p id="dialogmessage" class="dialog-message"></p>
   <input id="dialoginput" class="dialog-input hidden" autocomplete="off">
   <div id="dialogform" class="dialog-form hidden"></div>
@@ -620,7 +620,7 @@ function setAuthMode(mode){
  el('showsignup').className=mode==='signup'?'selected':'unselected';
  el('authsubmit').textContent=mode==='login'?'Masuk':'Buat akun';
  el('password').autocomplete=mode==='login'?'current-password':'new-password';
- msg('authmsg',mode==='login'?'Masuk dengan username dan password.':'Buat username baru untuk akun Niell Finance.');
+ msg('authmsg',mode==='login'?'Masuk dengan username dan password.':'Buat username baru untuk akun My Finance.');
 }
 el('showlogin').onclick=()=>setAuthMode('login');
 el('showsignup').onclick=()=>setAuthMode('signup');
@@ -680,7 +680,7 @@ function exportTransactions(){
  const lines=[['Tanggal','Nama transaksi','Kategori','Jenis','Nominal (Rp)','Dompet'].map(safe).join(',')];
  rows.forEach(t=>{const wallet=wallets.find(w=>String(w.id)===String(transactionWalletId(t)));lines.push([t.date,t.name,t.category,t.type==='income'?'Pemasukan':'Pengeluaran',Number(t.amount||0),wallet?.name||''].map(safe).join(','))});
  const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='niell-finance-transaksi-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-finance-transaksi-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
  msg('txmsg',rows.length+' transaksi berhasil diekspor.');
 }
 function renderWalletTransfers(){
@@ -1079,16 +1079,16 @@ async function boot(session){
 }
 
 el('backupdata').onclick=()=>{
- const backup={app:'Niell Finance',version:1,created_at:new Date().toISOString(),data:{wallets,transactions,goals,investments,emergency,monthlyAllocations,futureSavingsActivity,emergencyUsageActivity,metadata:{salary_allocation:user.user_metadata?.salary_allocation||null,category_budgets:categoryBudgets,budget_alert_history:budgetAlertHistory,budget_alert_states:budgetAlertStates,recurring_transactions:recurringTransactions}}};
+ const backup={app:'My Finance',version:1,created_at:new Date().toISOString(),data:{wallets,transactions,goals,investments,emergency,monthlyAllocations,futureSavingsActivity,emergencyUsageActivity,metadata:{salary_allocation:user.user_metadata?.salary_allocation||null,category_budgets:categoryBudgets,budget_alert_history:budgetAlertHistory,budget_alert_states:budgetAlertStates,recurring_transactions:recurringTransactions}}};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='niell-finance-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ a.href=url;a.download='my-finance-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  msg('backupmsg','Backup berhasil dibuat. Simpan file JSON di tempat aman.');
 };
 el('restorefile').onchange=async ev=>{
  const file=ev.target.files?.[0];if(!file)return;
  try{
   const backup=JSON.parse(await file.text()),d=backup?.data;
-  if(backup.app!=='Niell Finance'||backup.version!==1||!d||!Array.isArray(d.wallets)||!Array.isArray(d.transactions)||!Array.isArray(d.goals)||!Array.isArray(d.investments)||!Array.isArray(d.monthlyAllocations))throw new Error('Format backup tidak valid.');
+  if(!['My Finance','Niell Finance'].includes(backup.app)||backup.version!==1||!d||!Array.isArray(d.wallets)||!Array.isArray(d.transactions)||!Array.isArray(d.goals)||!Array.isArray(d.investments)||!Array.isArray(d.monthlyAllocations))throw new Error('Format backup tidak valid.');
   if(!await nfConfirm('Gabungkan data backup ke akun ini? Data yang sudah ada tidak dihapus.'))return;
   const upsertRows=async(table,rows,conflict='id')=>{if(!rows.length)return;const payload=rows.map(x=>({...x,user_id:user.id}));const {error}=await db.from(table).upsert(payload,{onConflict:conflict});if(error)throw new Error(table+': '+error.message)};
   await upsertRows('wallets',d.wallets);
@@ -1113,7 +1113,7 @@ el('exportpdf').onclick=()=>{
  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const body=rows.map(t=>'<tr><td>'+safe(t.date)+'</td><td>'+safe(t.name)+'</td><td>'+safe(t.category)+'</td><td>'+(t.type==='income'?'Pemasukan':'Pengeluaran')+'</td><td>'+money(t.amount)+'</td></tr>').join('');
  const w=window.open('','_blank');if(!w){msg('pdfmsg','Pop-up diblokir. Izinkan pop-up untuk situs ini.');return}
- w.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan Niell Finance</title><style>body{font:12px Arial;padding:28px;color:#182238}h1{margin-bottom:4px}.summary{display:flex;gap:12px;margin:20px 0}.box{border:1px solid #ccd3df;padding:12px;flex:1}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}th{background:#eef2f8}</style></head><body><h1>Niell Finance</h1><p>Laporan '+safe(from)+' sampai '+safe(to)+'</p><div class="summary"><div class="box">Pemasukan<br><b>'+money(inc)+'</b></div><div class="box">Pengeluaran<br><b>'+money(out)+'</b></div><div class="box">Selisih<br><b>'+money(inc-out)+'</b></div></div><p>Jumlah transaksi: '+rows.length+'</p><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Kategori</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody>'+body+'</tbody></table><script>window.onload=function(){window.print()}<\/script></body></html>');
+ w.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan My Finance</title><style>body{font:12px Arial;padding:28px;color:#182238}h1{margin-bottom:4px}.summary{display:flex;gap:12px;margin:20px 0}.box{border:1px solid #ccd3df;padding:12px;flex:1}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}th{background:#eef2f8}</style></head><body><h1>My Finance</h1><p>Laporan '+safe(from)+' sampai '+safe(to)+'</p><div class="summary"><div class="box">Pemasukan<br><b>'+money(inc)+'</b></div><div class="box">Pengeluaran<br><b>'+money(out)+'</b></div><div class="box">Selisih<br><b>'+money(inc-out)+'</b></div></div><p>Jumlah transaksi: '+rows.length+'</p><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Kategori</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody>'+body+'</tbody></table><script>window.onload=function(){window.print()}<\/script></body></html>');
  w.document.close();msg('pdfmsg','Pilih Save as PDF pada dialog cetak.');
 };
 
