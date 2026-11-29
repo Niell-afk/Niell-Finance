@@ -74,7 +74,10 @@ Deno.serve(async (req) => {
     );
 
     if (!subscriptionsResponse.ok) {
-      throw new Error("Could not load push subscriptions");
+      const responseDetails = await subscriptionsResponse.text();
+      throw new Error(
+        `Could not load push subscriptions (HTTP ${subscriptionsResponse.status}): ${responseDetails.slice(0, 1000)}`,
+      );
     }
 
     const subscriptions = await subscriptionsResponse.json();
