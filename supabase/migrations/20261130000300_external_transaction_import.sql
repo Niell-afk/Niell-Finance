@@ -75,19 +75,22 @@ begin
     raise exception 'Silakan masuk terlebih dahulu.';
   end if;
 
-  select ext, ca.wallet_id
-  into v_external, v_wallet_id
+  select ext.*
+  into v_external
   from public.external_transactions ext
-  join public.connected_accounts ca
-    on ca.id = ext.connected_account_id
-   and ca.user_id = ext.user_id
   where ext.id = p_external_transaction_id
     and ext.user_id = v_user_id
-  for update of ext;
+  for update;
 
   if not found then
     raise exception 'Transaksi impor tidak ditemukan.';
   end if;
+
+  select ca.wallet_id
+  into v_wallet_id
+  from public.connected_accounts ca
+  where ca.id = v_external.connected_account_id
+    and ca.user_id = v_user_id;
 
   if v_external.import_status <> 'pending' then
     raise exception 'Transaksi ini sudah diproses atau tidak dapat diimpor.';
