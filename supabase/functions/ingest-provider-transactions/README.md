@@ -72,3 +72,15 @@ Supported provider identifiers are `bca`, `bri`, `mandiri`, `bni`, `seabank`, `b
 ## Response
 
 The response reports received count, inserted count, and duplicate count. Existing duplicate IDs are skipped instead of being inserted again.
+
+
+## Import into the existing wallet ledger
+
+The migration `20261130000300_external_transaction_import.sql` adds a wallet mapping to each connected account and two authenticated RPC functions:
+
+- `set_connected_account_wallet(p_connected_account_id, p_wallet_id)`: maps the connected account to one wallet owned by the signed-in user.
+- `import_external_transaction(p_external_transaction_id)`: imports one pending income/expense by calling the existing `record_wallet_transaction` RPC, then marks the external row imported and stores the resulting transaction ID.
+
+The import is transactional and rejects repeat imports. Transfers are deliberately not imported yet because they need a verified source/destination pairing; treating a transfer as ordinary income or expense would corrupt balances.
+
+Run the new SQL migrations in order after the initial integration tables exist. Test with a separate account and a small sample before using real financial records.
