@@ -444,7 +444,7 @@ body > #dialogbackdrop .dialog-box{
 </select></div>
 <div><label for="providerlabel">Nama akun</label><input id="providerlabel" maxlength="60" placeholder="Contoh: Rekening gaji"></div>
 <div><label for="providermask">Nomor tersamarkan (opsional)</label><input id="providermask" maxlength="40" placeholder="Contoh: •••• 1234"></div>
-</div><p><label><input id="providerconsent" type="checkbox"> Saya setuju menyimpan label akun ini di Niell Finance.</label></p><button id="addconnectedaccount" type="button">Daftarkan akun</button><div id="integrationmsg" class="muted" style="margin-top:8px"></div></div>
+</div><p><label><input id="providerconsent" type="checkbox"> Saya setuju menyimpan label dan nomor akun tersamarkan ini di Niell Finance.</label></p><button id="addconnectedaccount" type="button">Daftarkan akun</button><div id="integrationmsg" class="muted" style="margin-top:8px"></div></div>
 <div class="section card"><div class="top"><h3 style="margin:0">Akun terdaftar</h3><button class="ghost" id="refreshintegrations" type="button">Muat ulang</button></div><div id="connectedaccountlist" class="muted">Memuat akun...</div></div>
 <div class="section card"><h3>Transaksi menunggu impor</h3><p class="muted">Transaksi dari koneksi resmi akan muncul di sini. Periksa sebelum memasukkannya ke pembukuan.</p><div id="externaltransactionlist" class="muted">Belum ada transaksi impor.</div></div>
 </section>
@@ -671,7 +671,7 @@ async function loadAll(){
  db.from('connected_accounts').select('*').order('created_at',{ascending:false}),
  db.from('external_transactions').select('*').eq('import_status','pending').order('occurred_at',{ascending:false})
 ]);
- if(w.error||t.error||g.error||i.error||e.error||ma.error){msg('welcome','Gagal memuat data: '+(w.error?.message||t.error?.message||g.error?.message||i.error?.message||e.error?.message||ma.error?.message));return}
+ if(w.error||t.error||g.error||i.error||e.error||ma.error||ca.error||xt.error){msg('welcome','Gagal memuat data: '+(w.error?.message||t.error?.message||g.error?.message||i.error?.message||e.error?.message||ma.error?.message||ca.error?.message||xt.error?.message));return}
  wallets=w.data||[];transactions=t.data||[];goals=g.data||[];investments=i.data||[];emergency=e.data||null;monthlyAllocations=ma.data||[];monthlyAllocation=monthlyAllocations.find(x=>x.month_key===monthKey())||null;connectedAccounts=ca.data||[];externalTransactions=xt.data||[];
   const [transferResult,futureActivityResult,emergencyUsageResult]=await Promise.all([
    db.from('wallet_transfers').select('*').order('transfer_date',{ascending:false}).order('created_at',{ascending:false}),
@@ -680,6 +680,7 @@ async function loadAll(){
   ]);
   walletTransfers=transferResult.data||[];futureSavingsActivity=futureActivityResult.data||[];emergencyUsageActivity=emergencyUsageResult.data||[];
   render();
+  if(!el('integrations').classList.contains('hidden'))renderIntegrations();
   if(transferResult.error)msg('transfermsg','Aktifkan fitur transfer dulu dengan menjalankan SQL migration di folder supabase/migrations pada GitHub.');
   if(futureActivityResult.error)msg('futureusemsg','Aktifkan riwayat penggunaan dengan menjalankan SQL migration future savings di Supabase.');
   if(emergencyUsageResult.error)msg('emusemsg','Aktifkan fitur pemakaian dengan menjalankan SQL migration dana darurat di Supabase.');
