@@ -75,7 +75,7 @@ begin
     raise exception 'Silakan masuk terlebih dahulu.';
   end if;
 
-  select ext.*, ca.wallet_id
+  select ext, ca.wallet_id
   into v_external, v_wallet_id
   from public.external_transactions ext
   join public.connected_accounts ca
