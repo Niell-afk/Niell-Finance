@@ -36,14 +36,24 @@ async function constantTimeEqual(a: string, b: string): Promise<boolean> {
   return diff === 0;
 }
 
-function validTransaction(item: IncomingTransaction): boolean {
-  return typeof item?.id === "string" &&
-    item.id.length > 0 && item.id.length <= 200 &&
+function validTransaction(value: unknown): value is IncomingTransaction {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  const optionalText = (v: unknown, max: number) =>
+    v === undefined || v === null || (typeof v === "string" && v.length <= max);
+
+  return typeof item.id === "string" &&
+    item.id.trim().length > 0 && item.id.length <= 200 &&
     typeof item.amount === "number" &&
     Number.isFinite(item.amount) && item.amount > 0 &&
-    ["income", "expense", "transfer"].includes(item.direction) &&
+    item.amount <= 9999999999999999.99 &&
+    ["income", "expense", "transfer"].includes(String(item.direction)) &&
     typeof item.occurred_at === "string" &&
-    Number.isFinite(Date.parse(item.occurred_at));
+    Number.isFinite(Date.parse(item.occurred_at)) &&
+    optionalText(item.description, 500) &&
+    optionalText(item.category, 100) &&
+    (item.currency === undefined ||
+      (typeof item.currency === "string" && /^[A-Za-z]{3}$/.test(item.currency)));
 }
 
 Deno.serve(async (req) => {
@@ -62,11 +72,7 @@ Deno.serve(async (req) => {
     return json({ error: "Server configuration incomplete" }, 500);
   }
 
-  let payload: {
-    provider?: string;
-    connected_account_id?: string;
-    transactions?: IncomingTransaction[];
-  };
+  let payload: unknown;
 
   try {
     const raw = await req.text();
@@ -76,9 +82,20 @@ Deno.serve(async (req) => {
     return json({ error: "Invalid JSON payload" }, 400);
   }
 
-  const provider = payload.provider ?? "";
-  const accountId = payload.connected_account_id ?? "";
-  const transactions = payload.transactions;
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return json({ error: "Invalid JSON payload" }, 400);
+  }
+
+  const body = payload as {
+    provider?: unknown;
+    connected_account_id?: unknown;
+    transactions?: unknown;
+  };
+  const provider = typeof body.provider === "string" ? body.provider : "";
+  const accountId = typeof body.connected_account_id === "string"
+    ? body.connected_account_id
+    : "";
+  const transactions = body.transactions;
 
   if (!allowedProviders.has(provider) ||
       !/^[0-9a-f-]{36}$/i.test(accountId) ||
