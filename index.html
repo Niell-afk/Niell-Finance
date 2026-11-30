@@ -391,7 +391,7 @@ body > #dialogbackdrop .dialog-box{
 </div>
 <div id="app" class="app hidden">
 <aside class="side"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 34V14h7l10 12V14h7v20h-7L15 22v12z" fill="currentColor"/><path d="M31 14l9-7v27h-7V17l-2 2z" fill="#9bc5ff"/></svg></span><span class="brand-copy"><strong>My Finance</strong><small>Plan · Track · Grow</small></span></div><div class="nav"><div class="nav-group-label">UTAMA</div>
-<button class="active" data-page="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Dashboard</span></button><div class="nav-group-label">PENGELOLAAN</div><button data-page="transactions"><span class="nav-icon" aria-hidden="true">⇄</span><span class="nav-label">Transaksi</span></button><button data-page="wallets"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Dompet</span></button><button data-page="savings"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Tabungan</span></button><button data-page="future-savings"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Tabungan masa depan</span></button><button data-page="investments"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">Investasi</span></button><button data-page="emergency"><span class="nav-icon" aria-hidden="true">♡</span><span class="nav-label">Dana darurat</span></button><button data-page="debts"><span class="nav-icon" aria-hidden="true">⇄</span><span class="nav-label">Utang & Piutang</span></button><div class="nav-group-label">ANALISIS</div><button data-page="statistics"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label">Statistik</span></button><button data-page="calendar"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Kalender</span></button><div class="nav-group-label">LAINNYA</div><button data-page="settings"><span class="nav-icon" aria-hidden="true">☷</span><span class="nav-label">Pengaturan</span></button>
+<button class="active" data-page="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Dashboard</span></button><div class="nav-group-label">PENGELOLAAN</div><button data-page="transactions"><span class="nav-icon" aria-hidden="true">⇄</span><span class="nav-label">Transaksi</span></button><button data-page="wallets"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">Dompet</span></button><button data-page="integrations"><span class="nav-icon" aria-hidden="true">⇄</span><span class="nav-label">Akun Terhubung</span></button><button data-page="savings"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Tabungan</span></button><button data-page="future-savings"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Tabungan masa depan</span></button><button data-page="investments"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">Investasi</span></button><button data-page="emergency"><span class="nav-icon" aria-hidden="true">♡</span><span class="nav-label">Dana darurat</span></button><button data-page="debts"><span class="nav-icon" aria-hidden="true">⇄</span><span class="nav-label">Utang & Piutang</span></button><div class="nav-group-label">ANALISIS</div><button data-page="statistics"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label">Statistik</span></button><button data-page="calendar"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Kalender</span></button><div class="nav-group-label">LAINNYA</div><button data-page="settings"><span class="nav-icon" aria-hidden="true">☷</span><span class="nav-label">Pengaturan</span></button>
 </div>
 <div class="daily-wisdom" aria-live="polite">
  <div class="wisdom-kicker"><span>✦</span> DAILY WISDOM</div>
@@ -433,6 +433,20 @@ body > #dialogbackdrop .dialog-box{
  <div id="healthinsight" class="finance-health-insight">Catat transaksi untuk melihat ringkasan kondisi keuangan.</div>
 </div>
 <div class="section card dash-allocation"><div class="top" style="margin-bottom:12px"><div><h3 style="margin:0">Alokasi Gaji</h3><div class="muted">Atur pembagian pemasukan bulanan lu</div></div><span class="pill" id="allocmodebadge">Nominal tetap</span></div><div class="alloc-layout"><div class="alloc-chart-wrap"><div class="alloc-chart" id="salarychart"><div class="alloc-chart-center"><div class="muted" style="font-size:12px">Total gaji</div><strong id="salarycenter">Rp1.500.000</strong></div></div></div><div><div class="alloc-legend" id="salarylegend"></div><div class="alloc-foot"><strong>Total dialokasikan <span id="salaryallocated">Rp1.500.000</span></strong><strong id="salaryremaining" class="pos">Sisa Rp0</strong></div></div></div><div class="section" style="border-top:1px solid var(--line);padding-top:14px"><div class="alloc-controls"><div><label>Total gaji per bulan (Rp)</label><input id="salarytotal" type="number" min="0" step="1000"></div><div><label>Mode alokasi</label><select id="salarymode"><option value="fixed">Nominal tetap</option><option value="percentage">Persentase tetap</option></select></div></div><div id="salaryinputs" class="alloc-controls" style="margin-top:8px"></div><p style="margin-bottom:0"><button id="savesalary">Simpan alokasi gaji</button> <span id="salarymsg" class="muted"></span></p></div></div>
+</section>
+<section id="integrations" class="page hidden">
+<div class="page-intro"><div><h2>Akun bank & e-wallet</h2><p>Daftarkan akun yang ingin disiapkan untuk sinkronisasi transaksi.</p></div></div>
+<div class="notice" style="margin-bottom:14px"><strong>Status integrasi</strong><p style="margin:6px 0 0">Pendaftaran akun dan pemetaan dompet sudah tersedia. Sinkronisasi otomatis baru aktif setelah koneksi API resmi dari penyedia disetujui dan backend-nya dipasang. Jangan masukkan PIN, password, atau OTP di sini.</p></div>
+<div class="card"><h3>Tambah akun</h3><div class="formgrid">
+<div><label for="providerselect">Bank / e-wallet</label><select id="providerselect">
+<optgroup label="Bank"><option value="bca">BCA</option><option value="bri">BRI</option><option value="mandiri">Mandiri</option><option value="bni">BNI</option><option value="seabank">SeaBank</option><option value="bank_jago">Bank Jago</option></optgroup>
+<optgroup label="E-wallet"><option value="ovo">OVO</option><option value="shopeepay">ShopeePay</option><option value="linkaja">LinkAja</option><option value="dana">DANA</option><option value="gopay">GoPay</option></optgroup>
+</select></div>
+<div><label for="providerlabel">Nama akun</label><input id="providerlabel" maxlength="60" placeholder="Contoh: Rekening gaji"></div>
+<div><label for="providermask">Nomor tersamarkan (opsional)</label><input id="providermask" maxlength="40" placeholder="Contoh: •••• 1234"></div>
+</div><p><label><input id="providerconsent" type="checkbox"> Saya setuju menyimpan label akun ini di Niell Finance.</label></p><button id="addconnectedaccount" type="button">Daftarkan akun</button><div id="integrationmsg" class="muted" style="margin-top:8px"></div></div>
+<div class="section card"><div class="top"><h3 style="margin:0">Akun terdaftar</h3><button class="ghost" id="refreshintegrations" type="button">Muat ulang</button></div><div id="connectedaccountlist" class="muted">Memuat akun...</div></div>
+<div class="section card"><h3>Transaksi menunggu impor</h3><p class="muted">Transaksi dari koneksi resmi akan muncul di sini. Periksa sebelum memasukkannya ke pembukuan.</p><div id="externaltransactionlist" class="muted">Belum ada transaksi impor.</div></div>
 </section>
 <section id="transactions" class="page hidden">
 <div class="page-intro"><div><h2>Catat transaksi</h2><p>Masukkan uang masuk atau keluar agar saldo dan laporan tetap akurat.</p></div></div>
@@ -584,7 +598,7 @@ const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const monthLabel=()=>new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date());
 const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
 const el=id=>document.getElementById(id);
-let debtRecords=[], walletTransfers=[], futureSavingsActivity=[], emergencyUsageActivity=[];
+let debtRecords=[], walletTransfers=[], futureSavingsActivity=[], emergencyUsageActivity=[], connectedAccounts=[], externalTransactions=[];
 let user=null, wallets=[], transactions=[], goals=[], investments=[], emergency=null, emergencyDepositTracking={month_key:'',monthly_deposited:0}, monthlyAllocation=null, monthlyAllocations=[], categoryBudgets=[], budgetAlertHistory=[], budgetAlertStates={}, budgetAlertSaving=false, recurringTransactions=[], authMode='login', booting=false;
 const allocationDefaults=[{name:'Kebutuhan',amount:350000},{name:'Tabungan',amount:350000},{name:'Tagihan',amount:250000},{name:'Dana darurat',amount:200000},{name:'Keluarga',amount:200000},{name:'Hiburan',amount:150000}];
 let salaryPlan={total:1500000,mode:'fixed',items:allocationDefaults.map(x=>({...x}))};
@@ -647,16 +661,18 @@ el('authsubmit').onclick=async()=>{
  finally{el('authsubmit').disabled=false}
 };
 async function loadAll(){
- const [w,t,g,i,e,ma]=await Promise.all([
+ const [w,t,g,i,e,ma,ca,xt]=await Promise.all([
  db.from('wallets').select('*').order('created_at'),
  db.from('transactions').select('*').order('date',{ascending:false}).order('created_at',{ascending:false}),
  db.from('savings_goals').select('*').order('created_at',{ascending:false}),
  db.from('investments').select('*').order('created_at',{ascending:false}),
  db.from('emergency_fund').select('*').eq('user_id',user.id).maybeSingle(),
- db.from('monthly_savings_allocations').select('*').eq('user_id',user.id).order('month_key',{ascending:false})
+ db.from('monthly_savings_allocations').select('*').eq('user_id',user.id).order('month_key',{ascending:false}),
+ db.from('connected_accounts').select('*').order('created_at',{ascending:false}),
+ db.from('external_transactions').select('*').eq('import_status','pending').order('occurred_at',{ascending:false})
 ]);
  if(w.error||t.error||g.error||i.error||e.error||ma.error){msg('welcome','Gagal memuat data: '+(w.error?.message||t.error?.message||g.error?.message||i.error?.message||e.error?.message||ma.error?.message));return}
- wallets=w.data||[];transactions=t.data||[];goals=g.data||[];investments=i.data||[];emergency=e.data||null;monthlyAllocations=ma.data||[];monthlyAllocation=monthlyAllocations.find(x=>x.month_key===monthKey())||null;
+ wallets=w.data||[];transactions=t.data||[];goals=g.data||[];investments=i.data||[];emergency=e.data||null;monthlyAllocations=ma.data||[];monthlyAllocation=monthlyAllocations.find(x=>x.month_key===monthKey())||null;connectedAccounts=ca.data||[];externalTransactions=xt.data||[];
   const [transferResult,futureActivityResult,emergencyUsageResult]=await Promise.all([
    db.from('wallet_transfers').select('*').order('transfer_date',{ascending:false}).order('created_at',{ascending:false}),
    db.from('future_savings_activity').select('*').order('activity_date',{ascending:false}).order('created_at',{ascending:false}),
@@ -690,6 +706,36 @@ function renderWalletTransfers(){
  if(wallets.length>1&&el('transferfrom').value===el('transferto').value)el('transferto').selectedIndex=1;
  el('savetransfer').disabled=wallets.length<2;
  el('transferhistory').innerHTML=walletTransfers.length?'<div class="tablewrap"><table class="table"><thead><tr><th>Tanggal</th><th>Transfer</th><th>Nominal</th><th>Catatan</th></tr></thead><tbody>'+walletTransfers.map(t=>'<tr><td>'+esc(t.transfer_date||'')+'</td><td>'+esc(names.get(t.from_wallet_id)||'Dompet')+' → '+esc(names.get(t.to_wallet_id)||'Dompet')+'</td><td>'+money(t.amount)+'</td><td>'+esc(t.note||'-')+'</td></tr>').join('')+'</tbody></table></div>':'Belum ada riwayat transfer.';
+}
+function providerTitle(value){return ({bca:'BCA',bri:'BRI',mandiri:'Mandiri',bni:'BNI',seabank:'SeaBank',bank_jago:'Bank Jago',ovo:'OVO',shopeepay:'ShopeePay',linkaja:'LinkAja',dana:'DANA',gopay:'GoPay'})[value]||value}
+function renderIntegrations(){
+ const host=el('connectedaccountlist');
+ host.innerHTML=connectedAccounts.length?connectedAccounts.map(a=>{
+  const opts='<option value="">Pilih dompet tujuan</option>'+wallets.map(w=>'<option value="'+esc(w.id)+'" '+(w.id===a.wallet_id?'selected':'')+'>'+esc(w.name)+'</option>').join('');
+  const status=a.status==='pending'?'Menunggu aktivasi API':a.status==='connected'?'Terhubung':a.status==='error'?'Perlu diperiksa':'Terputus';
+  return '<div class="card" style="margin:10px 0;padding:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><strong>'+esc(providerTitle(a.provider))+'</strong><div class="muted">'+esc(a.account_label||'Tanpa label')+(a.masked_identifier?' · '+esc(a.masked_identifier):'')+'</div></div><span class="pill">'+status+'</span></div><div class="formgrid" style="margin-top:12px"><div><label>Masukkan transaksi ke dompet</label><select id="mapwallet-'+esc(a.id)+'">'+opts+'</select></div><div style="align-self:end"><button type="button" onclick="saveConnectedWallet(\''+esc(a.id)+'\')">Simpan pemetaan</button></div></div><div class="muted" style="margin-top:6px">Sinkron terakhir: '+(a.last_synced_at?esc(new Date(a.last_synced_at).toLocaleString('id-ID')):'Belum pernah')+'</div></div>';
+ }).join(''):'<div class="muted">Belum ada akun terdaftar.</div>';
+ const txHost=el('externaltransactionlist');
+ txHost.innerHTML=externalTransactions.length?'<div class="tablewrap"><table class="table"><thead><tr><th>Tanggal</th><th>Sumber</th><th>Deskripsi</th><th>Jenis</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody>'+externalTransactions.map(t=>{
+  const account=connectedAccounts.find(a=>a.id===t.connected_account_id);
+  const disabled=t.direction==='transfer';
+  return '<tr><td>'+esc(new Date(t.occurred_at).toLocaleDateString('id-ID'))+'</td><td>'+esc(providerTitle(account?.provider||''))+'</td><td>'+esc(t.description||'Transaksi')+'</td><td>'+esc(t.direction)+'</td><td>'+money(t.amount)+'</td><td><button type="button" '+(disabled?'disabled title="Transfer belum didukung"':'')+' onclick="importExternalTransaction(\''+esc(t.id)+'\')">Impor</button></td></tr>';
+ }).join('')+'</tbody></table></div>':'<div class="muted">Belum ada transaksi yang menunggu impor.</div>';
+}
+async function saveConnectedWallet(accountId){
+ const walletId=el('mapwallet-'+accountId)?.value;
+ if(!walletId){msg('integrationmsg','Pilih dompet tujuan terlebih dahulu.');return}
+ const {error}=await db.rpc('set_connected_account_wallet',{p_connected_account_id:accountId,p_wallet_id:walletId});
+ if(error){msg('integrationmsg','Gagal menyimpan pemetaan: '+error.message);return}
+ msg('integrationmsg','Pemetaan dompet berhasil disimpan.');
+ await loadAll();
+}
+async function importExternalTransaction(externalId){
+ if(!await nfConfirm('Impor transaksi ini ke pembukuan dan perbarui saldo dompet?'))return;
+ const {error}=await db.rpc('import_external_transaction',{p_external_transaction_id:externalId});
+ if(error){msg('integrationmsg','Gagal mengimpor: '+error.message);return}
+ msg('integrationmsg','Transaksi berhasil diimpor ke pembukuan.');
+ await loadAll();
 }
 function render(){
  el('wallet').innerHTML=wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');el('recwallet').innerHTML=wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');const walletFilter=el('txfilterwallet'),selectedWallet=walletFilter?.value||'all';if(walletFilter){walletFilter.innerHTML='<option value="all">Semua dompet</option>'+wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');walletFilter.value=wallets.some(w=>w.id===selectedWallet)?selectedWallet:'all'}renderRecurring();renderDashboardBudgetAlerts();
@@ -859,7 +905,7 @@ el('changepassword').onclick=async()=>{
 
 el('savedisplayname').onclick=async()=>{const name=el('displaynameinput').value.trim();if(!name){msg('displaynamemsg','Isi nama tampilan dulu.');return}if(name.length>32){msg('displaynamemsg','Maksimal 32 karakter.');return}const btn=el('savedisplayname');btn.disabled=true;msg('displaynamemsg','Menyimpan...');try{const {data,error}=await db.auth.updateUser({data:{...user.user_metadata,display_name:name}});if(error)throw error;user=data.user||user;el('dashboardusername').textContent=name;el('welcome').textContent='Masuk sebagai '+name;msg('displaynamemsg','Nama tampilan berhasil diubah.')}catch(error){msg('displaynamemsg','Gagal menyimpan: '+(error.message||'Terjadi kesalahan'))}finally{btn.disabled=false}};
 el('settingslogout').onclick=()=>el('logout').click();
-function goPage(page){const btn=document.querySelector('[data-page="'+page+'"]');if(!btn)return;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==page));el('pagetitle').textContent=btn.querySelector('.nav-label')?.textContent?.trim()||btn.textContent.trim();if(page==='calendar')renderCalendar();if(page==='debts')renderDebts();window.scrollTo({top:0,behavior:'smooth'})}
+function goPage(page){const btn=document.querySelector('[data-page="'+page+'"]');if(!btn)return;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==page));el('pagetitle').textContent=btn.querySelector('.nav-label')?.textContent?.trim()||btn.textContent.trim();if(page==='calendar')renderCalendar();if(page==='debts')renderDebts();if(page==='integrations')renderIntegrations();window.scrollTo({top:0,behavior:'smooth'})}
 function renderCashflow(currentMonthTransactions){
  const labels=[],incomeData=[],expenseData=[],monthKeys=[];const now=new Date();
  for(let offset=5;offset>=0;offset--){
@@ -1180,6 +1226,18 @@ el('savetransfer').onclick=async()=>{
  }catch(error){msg('transfermsg','Gagal transfer: '+(error.message||'Terjadi kesalahan'))}
  finally{btn.disabled=false}
 };
+el('addconnectedaccount').onclick=async()=>{
+ const provider=el('providerselect').value,label=el('providerlabel').value.trim(),masked=el('providermask').value.trim();
+ if(!el('providerconsent').checked){msg('integrationmsg','Centang persetujuan penyimpanan label akun.');return}
+ if(!label){msg('integrationmsg','Isi nama akun agar mudah dikenali.');return}
+ const accountType=['ovo','shopeepay','linkaja','dana','gopay'].includes(provider)?'e_wallet':'bank';
+ const {error}=await db.from('connected_accounts').insert({user_id:user.id,provider,account_type:accountType,account_label:label,masked_identifier:masked||null,status:'pending',consent_at:new Date().toISOString()});
+ if(error){msg('integrationmsg','Gagal mendaftarkan akun: '+error.message);return}
+ el('providerlabel').value='';el('providermask').value='';el('providerconsent').checked=false;
+ msg('integrationmsg','Akun berhasil didaftarkan. Status masih menunggu aktivasi API resmi.');
+ await loadAll();
+};
+el('refreshintegrations').onclick=loadAll;
 el('addwallet').onclick=async()=>{const name=el('walletname').value.trim(),balance=Number(el('walletbalance').value||0);if(!name||balance<0)return;const {error}=await db.from('wallets').insert({user_id:user.id,name,balance});if(error){nfAlert(error.message);return}el('walletname').value='';el('walletbalance').value='0';await loadAll()};
 ['txsearch','txfiltertype','txfilterwallet','txfiltermonth','txsort'].forEach(id=>el(id).addEventListener('input',()=>render()));
 el('exporttx').onclick=exportTransactions;
