@@ -1,0 +1,2 @@
+[functions.ingest-provider-transactions]
+verify_jwt = false
