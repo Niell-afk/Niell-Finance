@@ -1079,7 +1079,7 @@ async function boot(session){
 }
  
 el('backupdata').onclick=()=>{
- const backup={app:'My Finance',version:1,created_at:new Date().toISOString(),data:{wallets,transactions,goals,investments,emergency,monthlyAllocations,futureSavingsActivity,emergencyUsageActivity,metadata:{salary_allocation:user.user_metadata?.salary_allocation||null,category_budgets:categoryBudgets,budget_alert_history:budgetAlertHistory,budget_alert_states:budgetAlertStates,recurring_transactions:recurringTransactions}}};
+ const backup={app:'My Finance',version:1,created_at:new Date().toISOString(),data:{wallets,transactions,goals,investments,emergency,monthlyAllocations,futureSavingsActivity,emergencyUsageActivity,metadata:{salary_allocation:user.user_metadata?.salary_allocation||null,category_budgets:categoryBudgets,budget_alert_history:budgetAlertHistory,budget_alert_states:budgetAlertStates,recurring_transactions:recurringTransactions,debt_records:debtRecords}}};
  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='my-finance-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  msg('backupmsg','Backup berhasil dibuat. Simpan file JSON di tempat aman.');
@@ -1101,7 +1101,9 @@ el('restorefile').onchange=async ev=>{
   if(d.emergency){const {error}=await db.from('emergency_fund').upsert({...d.emergency,user_id:user.id},{onConflict:'user_id'});if(error)throw new Error('Dana darurat: '+error.message)}
   const m=d.metadata||{},metadata={...user.user_metadata};
   for(const key of ['salary_allocation','category_budgets','budget_alert_history','budget_alert_states','recurring_transactions'])if(m[key]!==undefined)metadata[key]=m[key];
+  if(Array.isArray(m.debt_records)){const cur=Array.isArray(metadata.debt_records)?metadata.debt_records:[],have=new Set(cur.map(x=>x.id));metadata.debt_records=[...cur,...m.debt_records.filter(x=>x&&x.id&&!have.has(x.id))]}
   const {data,error}=await db.auth.updateUser({data:metadata});if(error)throw error;user=data.user||user;
+  debtRecords=Array.isArray(user.user_metadata?.debt_records)?user.user_metadata.debt_records:debtRecords;
   await loadAll();msg('backupmsg','Restore selesai. Data backup sudah digabungkan.');
  }catch(err){msg('backupmsg','Restore gagal: '+err.message)}finally{ev.target.value=''}
 };
@@ -1506,4 +1508,5 @@ document.addEventListener('click', async event => {
 </script>
 </body>
 </html>
+ 
  
