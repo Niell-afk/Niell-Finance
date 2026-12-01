@@ -446,6 +446,17 @@ body > #dialogbackdrop .dialog-box{
 <div><label for="providermask">Nomor tersamarkan (opsional)</label><input id="providermask" maxlength="40" placeholder="Contoh: •••• 1234"></div>
 </div><p><label><input id="providerconsent" type="checkbox"> Saya setuju menyimpan label dan nomor akun tersamarkan ini di Niell Finance.</label></p><button id="addconnectedaccount" type="button">Daftarkan akun</button><div id="integrationmsg" class="muted" style="margin-top:8px"></div></div>
 <div class="section card"><div class="top"><h3 style="margin:0">Akun terdaftar</h3><button class="ghost" id="refreshintegrations" type="button">Muat ulang</button></div><div id="connectedaccountlist" class="muted">Memuat akun...</div></div>
+<div class="section card"><h3>Impor mutasi dari CSV</h3>
+<p class="muted">Unggah file CSV dengan format Niell Finance. File diproses untuk pratinjau dahulu, belum mengubah saldo dompet.</p>
+<div class="formgrid">
+<div><label for="csvaccount">Masukkan ke akun terdaftar</label><select id="csvaccount"><option value="">Pilih akun</option></select></div>
+<div><label for="csvfile">File mutasi (.csv)</label><input id="csvfile" type="file" accept=".csv,text/csv"></div>
+</div>
+<p><button class="ghost" id="downloadcsvtemplate" type="button">Unduh template CSV</button></p>
+<div id="csvimportmsg" class="muted" role="status">Format kolom: date, transaction_id, description, direction, amount, category.</div>
+<div id="csvpreview" class="tablewrap"></div>
+<button id="uploadcsv" type="button" disabled>Impor transaksi CSV</button>
+</div>
 <div class="section card"><h3>Transaksi menunggu impor</h3><p class="muted">Transaksi dari koneksi resmi akan muncul di sini. Periksa sebelum memasukkannya ke pembukuan.</p><div id="externaltransactionlist" class="muted">Belum ada transaksi impor.</div></div>
 </section>
 <section id="transactions" class="page hidden">
@@ -710,6 +721,10 @@ function renderWalletTransfers(){
 }
 function providerTitle(value){return ({bca:'BCA',bri:'BRI',mandiri:'Mandiri',bni:'BNI',seabank:'SeaBank',bank_jago:'Bank Jago',ovo:'OVO',shopeepay:'ShopeePay',linkaja:'LinkAja',dana:'DANA',gopay:'GoPay'})[value]||value}
 function renderIntegrations(){
+ const csvSelect=el('csvaccount');
+ const csvSelected=csvSelect.value;
+ csvSelect.innerHTML='<option value="">Pilih akun</option>'+connectedAccounts.map(a=>'<option value="'+esc(a.id)+'">'+esc(providerTitle(a.provider))+' · '+esc(a.account_label||'Tanpa label')+'</option>').join('');
+ if(connectedAccounts.some(a=>a.id===csvSelected))csvSelect.value=csvSelected;
  const host=el('connectedaccountlist');
  host.innerHTML=connectedAccounts.length?connectedAccounts.map(a=>{
   const opts='<option value="">Pilih dompet tujuan</option>'+wallets.map(w=>'<option value="'+esc(w.id)+'" '+(w.id===a.wallet_id?'selected':'')+'>'+esc(w.name)+'</option>').join('');
@@ -1238,6 +1253,78 @@ el('addconnectedaccount').onclick=async()=>{
  msg('integrationmsg','Akun berhasil didaftarkan. Status masih menunggu aktivasi API resmi.');
  await loadAll();
 };
+
+function parseStandardCsv(source){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<source.length;i++){
+  const ch=source[i],next=source[i+1];
+  if(quoted){
+   if(ch==='"'&&next==='"'){field+='"';i++}
+   else if(ch==='"')quoted=false;
+   else field+=ch;
+  }else if(ch==='"')quoted=true;
+  else if(ch===','){row.push(field);field=''}
+  else if(ch==='\n'){row.push(field);rows.push(row);row=[];field=''}
+  else if(ch!=='\r')field+=ch;
+ }
+ if(quoted)throw new Error('Ada tanda kutip CSV yang belum ditutup.');
+ if(field.length||row.length){row.push(field);rows.push(row)}
+ return rows.filter(r=>r.some(v=>String(v).trim()!==''));
+}
+function csvDateToIso(value){
+ const v=String(value||'').trim();
+ if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v+'T12:00:00+07:00';
+ const d=new Date(v);return Number.isFinite(d.getTime())?d.toISOString():null;
+}
+let csvImportRows=[];
+function showCsvPreview(){
+ const host=el('csvpreview');
+ if(!csvImportRows.length){host.innerHTML='';return}
+ host.innerHTML='<table class="table"><thead><tr><th>Tanggal</th><th>ID transaksi</th><th>Deskripsi</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody>'+
+ csvImportRows.slice(0,10).map(t=>'<tr><td>'+esc(t.occurred_at.slice(0,10))+'</td><td>'+esc(t.external_transaction_id)+'</td><td>'+esc(t.description||'-')+'</td><td>'+esc(t.direction)+'</td><td>'+money(t.amount)+'</td></tr>').join('')+
+ '</tbody></table><p class="muted">Pratinjau '+csvImportRows.length+' transaksi. Maksimal 500 baris.</p>';
+}
+el('downloadcsvtemplate').onclick=()=>{
+ const csv='date,transaction_id,description,direction,amount,category\r\n';
+ const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='template-mutasi-niell-finance.csv';a.click();URL.revokeObjectURL(url);
+};
+el('csvfile').addEventListener('change',async()=>{
+ csvImportRows=[];el('uploadcsv').disabled=true;el('csvpreview').innerHTML='';
+ const file=el('csvfile').files?.[0];if(!file)return;
+ if(file.size>1_000_000){msg('csvimportmsg','Ukuran file maksimal 1 MB.');return}
+ try{
+  const matrix=parseStandardCsv(await file.text());
+  if(!matrix.length)throw new Error('File CSV kosong.');
+  const headers=matrix[0].map(x=>x.trim().toLowerCase());
+  const required=['date','transaction_id','description','direction','amount','category'];
+  if(required.some(h=>!headers.includes(h)))throw new Error('Header tidak sesuai template. Unduh template Niell Finance terlebih dahulu.');
+  const index=Object.fromEntries(required.map(h=>[h,headers.indexOf(h)]));
+  const data=matrix.slice(1);
+  if(!data.length)throw new Error('Belum ada baris transaksi di dalam file.');
+  if(data.length>500)throw new Error('Maksimal 500 transaksi per impor.');
+  csvImportRows=data.map((r,n)=>{
+   const date=csvDateToIso(r[index.date]),id=(r[index.transaction_id]||'').trim(),direction=(r[index.direction]||'').trim().toLowerCase(),amount=Number((r[index.amount]||'').trim());
+   if(!date||!id||id.length>200||!['income','expense','transfer'].includes(direction)||!Number.isFinite(amount)||amount<=0||amount>9999999999999999.99)throw new Error('Data baris '+(n+2)+' tidak valid. Periksa tanggal, ID, jenis, dan nominal.');
+   return {external_transaction_id:id,occurred_at:date,direction,amount,description:(r[index.description]||'').slice(0,500),category:(r[index.category]||'').slice(0,100)};
+  });
+  showCsvPreview();el('uploadcsv').disabled=false;msg('csvimportmsg',csvImportRows.length+' transaksi siap diperiksa dan diimpor.');
+ }catch(error){csvImportRows=[];msg('csvimportmsg',error.message||'Gagal membaca CSV.')}
+});
+el('uploadcsv').onclick=async()=>{
+ const accountId=el('csvaccount').value;
+ if(!accountId){msg('csvimportmsg','Pilih akun terdaftar terlebih dahulu.');return}
+ if(!csvImportRows.length)return;
+ const btn=el('uploadcsv');btn.disabled=true;msg('csvimportmsg','Mengirim transaksi untuk disimpan...');
+ try{
+  const {data,error}=await db.functions.invoke('import-csv-transactions',{body:{connected_account_id:accountId,transactions:csvImportRows}});
+  if(error)throw error;
+  msg('csvimportmsg','Impor selesai: '+data.inserted+' transaksi baru, '+data.duplicates_skipped+' duplikat dilewati. Periksa daftar transaksi menunggu impor di bawah.');
+  csvImportRows=[];el('csvfile').value='';el('csvpreview').innerHTML='';
+  await loadAll();
+ }catch(error){msg('csvimportmsg','Impor gagal: '+(error.message||'Periksa deployment Edge Function.'));btn.disabled=false}
+};
+
 el('refreshintegrations').onclick=loadAll;
 el('addwallet').onclick=async()=>{const name=el('walletname').value.trim(),balance=Number(el('walletbalance').value||0);if(!name||balance<0)return;const {error}=await db.from('wallets').insert({user_id:user.id,name,balance});if(error){nfAlert(error.message);return}el('walletname').value='';el('walletbalance').value='0';await loadAll()};
 ['txsearch','txfiltertype','txfilterwallet','txfiltermonth','txsort'].forEach(id=>el(id).addEventListener('input',()=>render()));
