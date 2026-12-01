@@ -468,7 +468,7 @@ body > #dialogbackdrop .dialog-box{
 <div class="grid" style="margin-bottom:14px"><div class="card"><div class="muted">Total tabungan masa depan</div><div class="metric pos" id="futuretotal">Rp0</div></div><div class="card"><div class="muted">Setoran bulan ini</div><div class="metric" id="futurecurrent">Rp0</div></div><div class="card"><div class="muted">Target bulan ini</div><div class="metric" id="futuretarget">Rp350.000</div></div></div><div class="card"><h3>Alokasi tabungan bulanan</h3><p class="muted" id="allocationmonth">Bulan ini</p><div class="formgrid">
 <div><label>Target alokasi bulan ini (Rp)</label><input id="allocationtarget" type="number" min="0" value="350000"></div>
 <div><label>Sudah disetor bulan ini (Rp)</label><input id="allocationsaved" type="number" min="0" value="0"></div>
-</div><p><button id="saveallocation">Simpan alokasi</button></p><div id="allocationprogress" class="muted">Belum ada alokasi bulan ini.</div><div id="allocationmsg" class="muted"></div></div><div class="section card"><h3>Gunakan Tabungan Masa Depan</h3><p class="muted">Catat uang yang diambil dari tabungan. Saldo akan berkurang dan riwayat penggunaan tersimpan.</p><div class="formgrid"><div><label for="futureuseamount">Nominal digunakan (Rp)</label><input id="futureuseamount" type="number" min="1" step="1" placeholder="500000"></div><div><label for="futureusedate">Tanggal</label><input id="futureusedate" type="date"></div><div class="wide"><label for="futureusenote">Keperluan</label><input id="futureusenote" maxlength="120" placeholder="Contoh: Beli komponen PC"></div></div><p><button id="usefuturesavings">Catat penggunaan</button></p><div id="futureusemsg" class="muted"></div></div><div class="section card"><h3>Riwayat penggunaan tabungan</h3><div id="futureusehistory" class="tablewrap">Belum ada penggunaan.</div></div><div class="section card"><h3>Riwayat alokasi bulanan</h3><div class="tablewrap" id="allocationhistory">Belum ada riwayat.</div></div>
+</div><p><button id="saveallocation">Simpan alokasi</button></p><div id="allocationprogress" class="muted">Belum ada alokasi bulan ini.</div><div id="allocationmsg" class="muted"></div></div><div class="section card"><h3>Gunakan Tabungan Masa Depan</h3><p class="muted">Catat uang yang diambil dari tabungan. Saldo akan berkurang dan riwayat penggunaan tersimpan. Pilih opsi di bawah kalau penggunaan ini ingin ikut tercatat sebagai pengeluaran.</p><div class="formgrid"><div><label for="futureuseamount">Nominal digunakan (Rp)</label><input id="futureuseamount" type="number" min="1" step="1" placeholder="500000"></div><div><label for="futureusedate">Tanggal</label><input id="futureusedate" type="date"></div><div class="wide"><label for="futureusenote">Keperluan</label><input id="futureusenote" maxlength="120" placeholder="Contoh: Beli komponen PC"></div><div class="wide"><label for="futureusemode">Catat sebagai pengeluaran</label><select id="futureusemode"></select></div></div><p><button id="usefuturesavings">Catat penggunaan</button></p><div id="futureusemsg" class="muted"></div></div><div class="section card"><h3>Riwayat penggunaan tabungan</h3><div id="futureusehistory" class="tablewrap">Belum ada penggunaan.</div></div><div class="section card"><h3>Riwayat alokasi bulanan</h3><div class="tablewrap" id="allocationhistory">Belum ada riwayat.</div></div>
 </section>
 <section id="investments" class="page hidden">
 <div class="page-intro"><div><h2>Portofolio investasi</h2><p>Catat modal dan nilai aset untuk memantau perkembangan investasimu.</p></div></div>
@@ -492,7 +492,7 @@ body > #dialogbackdrop .dialog-box{
 <p><button id="addemdeposit">Tambah setoran</button> <span id="emdepositmsg" class="muted"></span></p>
 </div>
 <div class="section card"><h3>Progress dana darurat</h3><div id="emview" class="muted">Belum ada data.</div></div>
-<div class="section card"><h3>Gunakan dana darurat</h3><p class="muted">Pemakaian mengurangi saldo dana darurat dan tersimpan di riwayat. Catat transaksi pengeluaran secara terpisah jika ingin masuk laporan pengeluaran.</p><div class="formgrid"><div><label for="emuseamount">Nominal digunakan (Rp)</label><input id="emuseamount" type="number" min="1" step="1" placeholder="Contoh: 150000"></div><div><label for="emusedate">Tanggal pemakaian</label><input id="emusedate" type="date"></div><div class="wide"><label for="emusenote">Keperluan</label><input id="emusenote" maxlength="120" placeholder="Contoh: Biaya berobat"></div></div><p><button id="useemergency">Catat pemakaian</button> <span id="emusemsg" class="muted"></span></p></div>
+<div class="section card"><h3>Gunakan dana darurat</h3><p class="muted">Pemakaian mengurangi saldo dana darurat dan tersimpan di riwayat. Pilih opsi di bawah kalau pemakaian ini ingin ikut tercatat sebagai pengeluaran.</p><div class="formgrid"><div><label for="emuseamount">Nominal digunakan (Rp)</label><input id="emuseamount" type="number" min="1" step="1" placeholder="Contoh: 150000"></div><div><label for="emusedate">Tanggal pemakaian</label><input id="emusedate" type="date"></div><div class="wide"><label for="emusenote">Keperluan</label><input id="emusenote" maxlength="120" placeholder="Contoh: Biaya berobat"></div><div class="wide"><label for="emusemode">Catat sebagai pengeluaran</label><select id="emusemode"></select></div></div><p><button id="useemergency">Catat pemakaian</button> <span id="emusemsg" class="muted"></span></p></div>
 <div class="section card"><h3>Riwayat pemakaian dana darurat</h3><div id="emusehistory" class="tablewrap">Belum ada pemakaian.</div></div>
 </section>
 <section id="debts" class="page hidden">
@@ -669,7 +669,12 @@ async function loadAll(){
   if(emergencyUsageResult.error)msg('emusemsg','Aktifkan fitur pemakaian dengan menjalankan SQL migration dana darurat di Supabase.');
 }
 function transactionWalletId(t){return t.source_wallet_id||t.wallet_id||t.destination_wallet_id||''}
-function transactionWalletName(t){const id=transactionWalletId(t),wallet=wallets.find(w=>String(w.id)===String(id));return wallet?.name||t.wallet_name||t.wallet||'Dompet dihapus'}
+function usageSource(t){const n=String(t.note||'');return n.startsWith('dana_darurat:')?'Dana darurat':n.startsWith('tabungan_masa_depan:')?'Tabungan masa depan':''}
+function usageModeOptions(){return '<option value="none">Jangan catat (hanya kurangi saldo ini)</option><option value="report">Catat di laporan, tanpa mengurangi saldo dompet</option>'+wallets.map(w=>'<option value="wallet:'+esc(w.id)+'">Catat dan kurangi saldo: '+esc(w.name)+' ('+money(w.balance)+')</option>').join('')}
+function fillUsageModes(){['emusemode','futureusemode'].forEach(id=>{const s=el(id);if(!s)return;const old=s.value;s.innerHTML=usageModeOptions();if([...s.options].some(o=>o.value===old))s.value=old})}
+function usageModeParams(id){const v=el(id).value||'none';if(v==='report')return {p_expense_mode:'report'};if(v.startsWith('wallet:'))return {p_expense_mode:'wallet',p_wallet_id:v.slice(7)};return {}}
+const usageMigrationHint=e=>/Could not find the function/i.test(e?.message||'')?' Jalankan SQL migration 20261201_usage_as_expense.sql di Supabase dulu.':'';
+function transactionWalletName(t){const id=transactionWalletId(t),wallet=wallets.find(w=>String(w.id)===String(id));return wallet?.name||t.wallet_name||t.wallet||usageSource(t)||'Dompet dihapus'}
 function transactionMatchesWallet(t,id){const wallet=wallets.find(w=>String(w.id)===String(id));return [t.source_wallet_id,t.wallet_id,t.destination_wallet_id].some(v=>String(v||'')===String(id))||(wallet&&[t.wallet_name,t.wallet].some(v=>String(v||'')===String(wallet.name)))}
 function exportTransactions(){
  const q=(el('txsearch')?.value||'').trim().toLowerCase(),kind=el('txfiltertype')?.value||'all',filterMonth=el('txfiltermonth')?.value||'',filterWallet=el('txfilterwallet')?.value||'all',sort=el('txsort')?.value||'newest';
@@ -678,7 +683,7 @@ function exportTransactions(){
  if(!rows.length){msg('txmsg','Tidak ada transaksi untuk diekspor.');return}
  const safe=value=>{let v=String(value??'');if(['=','+','-','@','\\t','\\r'].some(c=>v.startsWith(c)))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
  const lines=[['Tanggal','Nama transaksi','Kategori','Jenis','Nominal (Rp)','Dompet'].map(safe).join(',')];
- rows.forEach(t=>{const wallet=wallets.find(w=>String(w.id)===String(transactionWalletId(t)));lines.push([t.date,t.name,t.category,t.type==='income'?'Pemasukan':'Pengeluaran',Number(t.amount||0),wallet?.name||''].map(safe).join(','))});
+ rows.forEach(t=>{const wallet=wallets.find(w=>String(w.id)===String(transactionWalletId(t)));lines.push([t.date,t.name,t.category,t.type==='income'?'Pemasukan':'Pengeluaran',Number(t.amount||0),wallet?.name||usageSource(t)||''].map(safe).join(','))});
  const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-finance-transaksi-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
  msg('txmsg',rows.length+' transaksi berhasil diekspor.');
@@ -693,7 +698,7 @@ function renderWalletTransfers(){
 }
 function render(){
  el('wallet').innerHTML=wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');el('recwallet').innerHTML=wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');const walletFilter=el('txfilterwallet'),selectedWallet=walletFilter?.value||'all';if(walletFilter){walletFilter.innerHTML='<option value="all">Semua dompet</option>'+wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');walletFilter.value=wallets.some(w=>w.id===selectedWallet)?selectedWallet:'all'}renderRecurring();renderDashboardBudgetAlerts();
- renderWalletTransfers();el('walletlist').innerHTML=wallets.length?wallets.map(w=>`<div class="card" style="margin:12px 0"><strong>${esc(w.name)}</strong><p>${money(w.balance)}</p><button onclick="editWallet('${w.id}')">Ubah nama</button> <button class="ghost" onclick="deleteWallet('${w.id}')">Hapus</button></div>`).join(''):'Belum ada dompet.';
+ renderWalletTransfers();fillUsageModes();el('walletlist').innerHTML=wallets.length?wallets.map(w=>`<div class="card" style="margin:12px 0"><strong>${esc(w.name)}</strong><p>${money(w.balance)}</p><button onclick="editWallet('${w.id}')">Ubah nama</button> <button class="ghost" onclick="deleteWallet('${w.id}')">Hapus</button></div>`).join(''):'Belum ada dompet.';
  const q=(el('txsearch')?.value||'').trim().toLowerCase(),kind=el('txfiltertype')?.value||'all',filterMonth=el('txfiltermonth')?.value||'',filterWallet=el('txfilterwallet')?.value||'all',sort=el('txsort')?.value||'newest';
  const filtered=transactions.filter(t=>(kind==='all'||t.type===kind)&&(filterWallet==='all'||t.source_wallet_id===filterWallet)&&(!filterMonth||(t.date||'').startsWith(filterMonth))&&(!q||[t.name,t.category,t.date].some(v=>String(v||'').toLowerCase().includes(q))));
  const timeKey=t=>String(t.created_at||t.date||'');
@@ -701,7 +706,7 @@ function render(){
  const txIncome=filtered.filter(t=>t.type==='income').reduce((sum,t)=>sum+Number(t.amount||0),0),txExpense=filtered.filter(t=>t.type==='expense').reduce((sum,t)=>sum+Number(t.amount||0),0),txNet=txIncome-txExpense;
  el('txcount').textContent=filtered.length+' dari '+transactions.length+' transaksi';
  el('txtotals').innerHTML='<div class="tx-total"><span>Total pemasukan</span><strong class="pos">'+money(txIncome)+'</strong></div><div class="tx-total"><span>Total pengeluaran</span><strong class="neg">'+money(txExpense)+'</strong></div><div class="tx-total"><span>Selisih</span><strong class="'+(txNet>=0?'pos':'neg')+'">'+(txNet>0?'+':'')+money(txNet)+'</strong></div>';
- el('txlist').innerHTML=filtered.length?`<table class="table"><thead><tr><th>Tanggal</th><th>Nama</th><th>Dompet</th><th>Jenis</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody>${filtered.map(t=>`<tr><td>${esc(t.date||'')}</td><td>${esc(t.name||'')}<div class="muted" style="font-size:11px">${esc(t.category||'')}</div></td><td>${esc(transactionWalletName(t)||'Dompet dihapus')}</td><td>${t.type==='income'?'Pemasukan':'Pengeluaran'}</td><td class="${t.type==='income'?'pos':'neg'}">${money(t.amount)}</td><td><button onclick="editTransaction('${t.id}')">Ubah</button> <button class="ghost" onclick="deleteTransaction('${t.id}')">Hapus</button></td></tr>`).join('')}</tbody></table>`:(transactions.length?'Tidak ada transaksi yang cocok dengan filter.':'Belum ada transaksi.');
+ el('txlist').innerHTML=filtered.length?`<table class="table"><thead><tr><th>Tanggal</th><th>Nama</th><th>Dompet</th><th>Jenis</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody>${filtered.map(t=>`<tr><td>${esc(t.date||'')}</td><td>${esc(t.name||'')}<div class="muted" style="font-size:11px">${esc(t.category||'')}</div></td><td>${esc(transactionWalletName(t)||'Dompet dihapus')}</td><td>${t.type==='income'?'Pemasukan':'Pengeluaran'}</td><td class="${t.type==='income'?'pos':'neg'}">${money(t.amount)}</td><td>${(!t.source_wallet_id&&usageSource(t))?`<span class="muted">Otomatis (${esc(usageSource(t))})</span>`:`<button onclick="editTransaction('${t.id}')">Ubah</button> <button class="ghost" onclick="deleteTransaction('${t.id}')">Hapus</button>`}</td></tr>`).join('')}</tbody></table>`:(transactions.length?'Tidak ada transaksi yang cocok dengan filter.':'Belum ada transaksi.');
  const total=wallets.reduce((s,w)=>s+Number(w.balance||0),0);el('total').textContent=money(total);
  const now=new Date(), month=now.getMonth(),year=now.getFullYear();
  const mt=transactions.filter(t=>{const d=new Date(t.date+'T00:00:00');return d.getMonth()===month&&d.getFullYear()===year});
@@ -1350,12 +1355,12 @@ el('usefuturesavings').onclick=async()=>{
  if(amount>balance){msg('futureusemsg','Saldo Tabungan Masa Depan tidak mencukupi. Saldo saat ini '+money(balance)+'.');return}
  const btn=el('usefuturesavings');btn.disabled=true;
  try{
-  const {error}=await db.rpc('use_future_savings',{p_amount:amount,p_date:date,p_note:note||null});
+  const {error}=await db.rpc('use_future_savings',{p_amount:amount,p_date:date,p_note:note||null,...usageModeParams('futureusemode')});
   if(error)throw error;
   el('futureuseamount').value='';el('futureusenote').value='';
   msg('futureusemsg','Penggunaan berhasil dicatat. Saldo tabungan sudah dikurangi.');
   await loadAll();
- }catch(error){msg('futureusemsg','Gagal mencatat penggunaan: '+(error.message||'Terjadi kesalahan'))}
+ }catch(error){msg('futureusemsg','Gagal mencatat penggunaan: '+(error.message||'Terjadi kesalahan')+usageMigrationHint(error))}
  finally{btn.disabled=false}
 };
 el('saveallocation').onclick=async()=>{
@@ -1466,12 +1471,12 @@ el('useemergency').onclick=async()=>{
  if(amount>balance){msg('emusemsg','Saldo dana darurat tidak mencukupi. Saldo saat ini '+money(balance)+'.');return}
  const btn=el('useemergency');btn.disabled=true;
  try{
-  const {error}=await db.rpc('use_emergency_fund',{p_amount:amount,p_date:date,p_note:note||null});
+  const {error}=await db.rpc('use_emergency_fund',{p_amount:amount,p_date:date,p_note:note||null,...usageModeParams('emusemode')});
   if(error)throw error;
   el('emuseamount').value='';el('emusenote').value='';
   msg('emusemsg','Pemakaian berhasil dicatat. Saldo dana darurat sudah dikurangi.');
   await loadAll();
- }catch(error){msg('emusemsg','Gagal mencatat pemakaian: '+(error.message||'Terjadi kesalahan'))}
+ }catch(error){msg('emusemsg','Gagal mencatat pemakaian: '+(error.message||'Terjadi kesalahan')+usageMigrationHint(error))}
  finally{btn.disabled=false}
 };
 db.auth.getSession().then(({data})=>{if(data.session)boot(data.session)});
@@ -1508,5 +1513,6 @@ document.addEventListener('click', async event => {
 </script>
 </body>
 </html>
+ 
  
  
