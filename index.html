@@ -1255,6 +1255,7 @@ el('addconnectedaccount').onclick=async()=>{
 };
 
 function parseStandardCsv(source){
+ source=source.replace(/^\uFEFF/,'');
  const rows=[];let row=[],field='',quoted=false;
  for(let i=0;i<source.length;i++){
   const ch=source[i],next=source[i+1];
@@ -1273,8 +1274,8 @@ function parseStandardCsv(source){
 }
 function csvDateToIso(value){
  const v=String(value||'').trim();
- if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v+'T12:00:00+07:00';
- const d=new Date(v);return Number.isFinite(d.getTime())?d.toISOString():null;
+ const d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T12:00:00+07:00':v);
+ return Number.isFinite(d.getTime())?d.toISOString():null;
 }
 let csvImportRows=[];
 function showCsvPreview(){
