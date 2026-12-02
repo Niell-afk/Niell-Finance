@@ -374,20 +374,46 @@ body > #dialogbackdrop .dialog-box{
  
  
 .notify-card{padding:22px}.notify-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.notify-heading h3{margin:0 0 7px}.notify-heading p{margin:0;max-width:620px;line-height:1.55}.notify-status{flex:none;padding:6px 11px;border:1px solid rgba(255,113,140,.22);border-radius:30px;background:rgba(255,113,140,.09);color:#ff9aaa;font-size:12px;font-weight:700}.notify-status.is-active{border-color:rgba(53,214,160,.25);background:rgba(53,214,160,.1);color:#65e2b5}.notify-control{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px;border:1px solid rgba(107,139,190,.16);border-radius:15px;background:rgba(8,17,32,.55)}.notify-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(79,145,255,.14);color:#79adff;font-size:25px}.notify-copy{display:grid;gap:4px;flex:1;min-width:0}.notify-copy strong{font-size:14px}.notify-copy span{font-size:12px;color:var(--muted)}.notify-switch{position:relative;display:block;width:48px;height:28px;margin:0;flex:none}.notify-switch input{position:absolute;opacity:0;width:1px;height:1px}.notify-switch span{position:absolute;inset:0;border-radius:30px;background:#34445e;transition:.2s;cursor:pointer}.notify-switch span:before{content:"";position:absolute;width:20px;height:20px;left:4px;top:4px;border-radius:50%;background:#fff;transition:.2s}.notify-switch input:checked+span{background:#347fe9}.notify-switch input:checked+span:before{transform:translateX(20px)}.notify-switch input:focus-visible+span{outline:2px solid #80b4ff;outline-offset:3px}.notify-message{margin-top:12px;color:var(--muted);font-size:12px;min-height:16px}.notify-preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.notify-preferences label{display:flex;align-items:center;gap:9px;margin:0;padding:12px;border:1px solid rgba(107,139,190,.14);border-radius:11px;background:rgba(8,17,32,.35);color:#c8d6eb}.notify-preferences input{width:16px;min-width:16px;accent-color:#4f91ff}@media(max-width:600px){.notify-heading{display:block}.notify-status{display:inline-block;margin-top:12px}.notify-control{padding:13px}.notify-preferences{grid-template-columns:1fr}}
+
+/* Login lobby refresh */
+#auth.auth{position:relative;isolation:isolate;width:min(100% - 32px,460px);max-width:460px;margin:clamp(34px,9vh,90px) auto;padding:clamp(24px,5vw,38px);overflow:hidden;border:1px solid rgba(112,157,225,.25);border-radius:24px;background:linear-gradient(155deg,rgba(23,42,70,.98),rgba(10,19,35,.99) 72%);box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 55px rgba(65,130,230,.1)}
+#auth.auth:before{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-110px;top:-125px;border-radius:50%;background:rgba(76,145,255,.18);filter:blur(8px)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.auth-brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#66aaff,#2865d6);color:#fff;font-size:23px;font-weight:900;box-shadow:0 8px 24px rgba(54,122,230,.28)}
+.auth-brand>span:last-child{display:grid;gap:3px}.auth-brand strong{font-size:13px;letter-spacing:.12em}.auth-brand small{font-size:9px;letter-spacing:.16em;color:#91a8ca}
+.auth-heading{margin-bottom:22px}.auth-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#76adff}.auth-heading h1{font-size:30px;letter-spacing:-.045em;margin:8px 0 5px}.auth-heading p{margin:0;color:#9fb1cc;font-size:13px;line-height:1.55}
+#auth .auth-switch{gap:7px;margin:0 0 16px;padding:5px;border:1px solid rgba(120,151,194,.14);border-radius:13px;background:rgba(5,13,26,.48)}
+#auth .auth-switch button{min-height:42px;border-radius:9px;background:transparent;color:#9aacc7;font-size:13px}
+#auth .auth-switch button.selected{background:linear-gradient(120deg,#4f91ff,#3475df);color:#fff;box-shadow:0 5px 16px rgba(45,112,220,.24)}
+#auth #authmsg{margin:0 0 18px;padding:11px 13px;font-size:12px;line-height:1.5;background:rgba(79,145,255,.07);border-color:rgba(92,151,240,.18);color:#b8cce9}
+#auth .auth-field{margin-top:14px}#auth .auth-field label{margin:0 0 7px;color:#b2c3dc;font-size:12px;font-weight:650}
+#auth .auth-field>input,#auth .password-wrap input{min-height:49px;padding:13px 14px;border:1px solid #30496d;border-radius:12px;background:rgba(5,14,28,.72);color:#f0f5ff}
+#auth .auth-field input:focus{border-color:#68a4ff;outline:0;box-shadow:0 0 0 3px rgba(79,145,255,.13)}
+#auth .auth-field input::placeholder{color:#667d9e}
+.password-wrap{position:relative}.password-wrap input{padding-right:54px!important}
+.password-toggle{position:absolute;right:5px;top:5px;width:40px;height:39px;display:grid;place-items:center;padding:8px;border:1px solid transparent;border-radius:9px;background:transparent;color:#9fb8dc}
+.password-toggle:hover{background:rgba(93,145,220,.12);box-shadow:none;transform:none}
+.password-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.password-toggle .eye-closed{display:none}.password-toggle[aria-pressed="true"] .eye-open{display:none}.password-toggle[aria-pressed="true"] .eye-closed{display:block}
+#auth #authsubmit{min-height:49px;margin-top:22px;border-radius:12px;background:linear-gradient(110deg,#579bff,#3475e2);box-shadow:0 9px 22px rgba(43,108,218,.22);font-weight:750}
+.auth-footnote{margin:16px 0 0;color:#8296b5;font-size:11px;line-height:1.6;text-align:center}
+@media(max-width:480px){#auth.auth{margin:24px auto;padding:24px 20px;border-radius:20px}.auth-brand{margin-bottom:28px}.auth-heading h1{font-size:27px}}
+
 </style>
 </head>
 <body>
 <div id="auth" class="card auth">
-<h1>My Finance</h1><p class="muted">Dashboard keuangan pribadi</p>
+<div class="auth-brand"><span class="auth-brand-mark" aria-hidden="true">N</span><span><strong>MY FINANCE</strong><small>PERSONAL MONEY MANAGER</small></span></div>
+<div class="auth-heading"><span class="auth-kicker">KEUANGAN LEBIH TERATUR</span><h1>Selamat datang</h1><p>Masuk untuk melanjutkan pengelolaan keuangan pribadimu.</p></div>
 <div class="auth-switch">
 <button id="showlogin" class="selected" type="button">Masuk</button>
 <button id="showsignup" class="unselected" type="button">Buat akun</button>
 </div>
 <p id="authmsg" class="notice">Masuk dengan username dan password untuk menyinkronkan data.</p>
-<label for="username">Username</label><input id="username" autocomplete="username" maxlength="24" placeholder="contoh: niel123">
-<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter">
+<div class="auth-field"><label for="username">Username</label><input id="username" autocomplete="username" maxlength="24" placeholder="Masukkan username"></div>
+<div class="auth-field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password"><button id="togglepassword" class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/></svg></button></div></div>
 <button id="authsubmit">Masuk</button>
-<p class="muted" style="font-size:12px">Username hanya boleh huruf, angka, dan garis bawah. Simpan password dengan aman.</p>
+<p class="auth-footnote">Username 3–24 karakter, menggunakan huruf, angka, atau garis bawah. Jaga password tetap rahasia.</p>
 </div>
 <div id="app" class="app hidden">
 <aside class="side"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 34V14h7l10 12V14h7v20h-7L15 22v12z" fill="currentColor"/><path d="M31 14l9-7v27h-7V17l-2 2z" fill="#9bc5ff"/></svg></span><span class="brand-copy"><strong>My Finance</strong><small>Plan · Track · Grow</small></span></div><div class="nav"><div class="nav-group-label">UTAMA</div>
@@ -624,6 +650,13 @@ function setAuthMode(mode){
 }
 el('showlogin').onclick=()=>setAuthMode('login');
 el('showsignup').onclick=()=>setAuthMode('signup');
+el('togglepassword').onclick=()=>{
+ const input=el('password'),button=el('togglepassword');
+ const reveal=input.type==='password';
+ input.type=reveal?'text':'password';
+ button.setAttribute('aria-pressed',String(reveal));
+ button.setAttribute('aria-label',reveal?'Sembunyikan password':'Tampilkan password');
+};
 el('authsubmit').onclick=async()=>{
  const username=el('username').value.trim(), password=el('password').value;
  if(!validUsername(username)){msg('authmsg','Username 3–24 karakter. Gunakan huruf, angka, atau garis bawah.');return}
