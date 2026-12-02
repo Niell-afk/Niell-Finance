@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-finance-shell-v4";
+const CACHE_NAME = "my-finance-shell-v5";
 const SUPABASE_LIB = "https://unpkg.com/@supabase/supabase-js@2.119.0/dist/umd/supabase.js";
 const APP_SHELL = ["./", "./manifest.webmanifest", "./favicon.svg"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.all([cache.addAll(APP_SHELL), cache.add(new Request(SUPABASE_LIB, {mode:"cors"})).catch(() => {})]))); self.skipWaiting(); });
