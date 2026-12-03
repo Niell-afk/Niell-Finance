@@ -1171,7 +1171,14 @@ async function refreshPushStatus(){
   if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){renderPushStatus(false,'Browser ini belum mendukung push notification.');return}
   const registration=await navigator.serviceWorker.ready;
   const subscription=await registration.pushManager.getSubscription();
-  renderPushStatus(!!subscription&&Notification.permission==='granted',Notification.permission==='denied'?'Izin diblokir di pengaturan browser.':undefined);
+  if(Notification.permission==='denied'){renderPushStatus(false,'Izin diblokir di pengaturan browser.');return}
+  if(subscription&&Notification.permission==='granted'&&user){
+   const {data:status,error}=await db.functions.invoke('send-push',{body:{action:'status'}});
+   if(error||!status?.ok){renderPushStatus(false,'Izin perangkat sudah ada, tetapi server pengirim belum siap.');return}
+   renderPushStatus(!!status.registered,status.registered?'Notifikasi siap di perangkat ini.':'Belum ada perangkat yang terdaftar.');
+   return;
+  }
+  renderPushStatus(!!subscription&&Notification.permission==='granted',undefined);
  }catch(error){renderPushStatus(false,'Status notifikasi belum bisa diperiksa.')}
 }
 async function enablePushNotifications(){
@@ -1253,7 +1260,7 @@ function renderDailyWisdom(){
  
 async function boot(session){
  if(booting)return; booting=true;
- user=session.user;notificationPrefs={bills:true,goals:true,debts:true,budget:true,sound:true,...(user.user_metadata?.notification_preferences||{})};debtRecords=Array.isArray(user.user_metadata?.debt_records)?user.user_metadata.debt_records:[];emergencyDepositTracking=user.user_metadata?.emergency_deposit_tracking&&typeof user.user_metadata.emergency_deposit_tracking==='object'?user.user_metadata.emergency_deposit_tracking:{month_key:'',monthly_deposited:0};renderDailyWisdom();renderNotificationSettings();categoryBudgets=Array.isArray(user.user_metadata?.category_budgets)?user.user_metadata.category_budgets.filter(x=>x&&typeof x.category==='string'&&Number(x.limit)>0).map(x=>({category:x.category,limit:Number(x.limit)})):[];budgetAlertHistory=Array.isArray(user.user_metadata?.budget_alert_history)?user.user_metadata.budget_alert_history.slice(0,50):[];budgetAlertStates=user.user_metadata?.budget_alert_states&&typeof user.user_metadata.budget_alert_states==='object'?{...user.user_metadata.budget_alert_states}:{};recurringTransactions=Array.isArray(user.user_metadata?.recurring_transactions)?user.user_metadata.recurring_transactions.filter(x=>x&&x.id&&x.name&&Number(x.amount)>0):[];const savedPlan=user.user_metadata?.salary_allocation;if(savedPlan&&Array.isArray(savedPlan.items)&&savedPlan.items.length===allocationDefaults.length){salaryPlan={total:Number(savedPlan.total)||1500000,mode:savedPlan.mode==='percentage'?'percentage':'fixed',items:savedPlan.items.map((x,i)=>({name:allocationDefaults[i].name,amount:Number(x.amount)||0}))}}else{salaryPlan={total:1500000,mode:'fixed',items:allocationDefaults.map(x=>({...x}))}}el('auth').classList.add('hidden');el('app').classList.remove('hidden');
+ user=session.user;notificationPrefs={bills:true,goals:true,debts:true,budget:true,sound:true,...(user.user_metadata?.notification_preferences||{})};refreshPushStatus();debtRecords=Array.isArray(user.user_metadata?.debt_records)?user.user_metadata.debt_records:[];emergencyDepositTracking=user.user_metadata?.emergency_deposit_tracking&&typeof user.user_metadata.emergency_deposit_tracking==='object'?user.user_metadata.emergency_deposit_tracking:{month_key:'',monthly_deposited:0};renderDailyWisdom();renderNotificationSettings();categoryBudgets=Array.isArray(user.user_metadata?.category_budgets)?user.user_metadata.category_budgets.filter(x=>x&&typeof x.category==='string'&&Number(x.limit)>0).map(x=>({category:x.category,limit:Number(x.limit)})):[];budgetAlertHistory=Array.isArray(user.user_metadata?.budget_alert_history)?user.user_metadata.budget_alert_history.slice(0,50):[];budgetAlertStates=user.user_metadata?.budget_alert_states&&typeof user.user_metadata.budget_alert_states==='object'?{...user.user_metadata.budget_alert_states}:{};recurringTransactions=Array.isArray(user.user_metadata?.recurring_transactions)?user.user_metadata.recurring_transactions.filter(x=>x&&x.id&&x.name&&Number(x.amount)>0):[];const savedPlan=user.user_metadata?.salary_allocation;if(savedPlan&&Array.isArray(savedPlan.items)&&savedPlan.items.length===allocationDefaults.length){salaryPlan={total:Number(savedPlan.total)||1500000,mode:savedPlan.mode==='percentage'?'percentage':'fixed',items:savedPlan.items.map((x,i)=>({name:allocationDefaults[i].name,amount:Number(x.amount)||0}))}}else{salaryPlan={total:1500000,mode:'fixed',items:allocationDefaults.map(x=>({...x}))}}el('auth').classList.add('hidden');el('app').classList.remove('hidden');
  await loadAll();
  booting=false;
 }
