@@ -26,7 +26,9 @@ async function rest(path: string, init: RequestInit = {}) {
     },
   });
   if (!response.ok) throw new Error(`Database request failed (${response.status}): ${(await response.text()).slice(0, 500)}`);
-  return response.status === 204 || init.headers?.Prefer === "return=minimal" ? null : await response.json();
+  if (response.status === 204) return null;
+  const responseText = await response.text();
+  return responseText ? JSON.parse(responseText) : null;
 }
 
 function jakartaDate() {
