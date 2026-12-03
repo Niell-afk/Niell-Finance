@@ -26,7 +26,7 @@ async function rest(path: string, init: RequestInit = {}) {
     },
   });
   if (!response.ok) throw new Error(`Database request failed (${response.status}): ${(await response.text()).slice(0, 500)}`);
-  return response.status === 204 ? null : await response.json();
+  return response.status === 204 || init.headers?.Prefer === "return=minimal" ? null : await response.json();
 }
 
 function jakartaDate() {
@@ -189,6 +189,11 @@ Deno.serve(async (req) => {
     });
     if (!authResponse.ok) return json({ error: "Sesi login tidak valid." }, 401);
     const account = await authResponse.json();
+    if (payload.action === "status") {
+      const q = new URLSearchParams({ select: "endpoint", user_id: `eq.${account.id}` });
+      const subscriptions = await rest(`push_subscriptions?${q}`);
+      return json({ ok: true, registered: (subscriptions || []).length > 0 });
+    }
     if (payload.action !== "test") return json({ error: "Aksi tidak dikenal." }, 400);
 
     const sent = await sendToUser(account.id, {
