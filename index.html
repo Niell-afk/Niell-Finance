@@ -1166,8 +1166,12 @@ function renderPushStatus(active,detail){
  pill.textContent=active?'Aktif':'Nonaktif';
  pill.classList.toggle('is-active',!!active);
 }
+let pushStatusChecking=false;
 async function refreshPushStatus(){
+ if(pushStatusChecking)return;
+ pushStatusChecking=true;
  try{
+  if(!user){renderPushStatus(false,'Login untuk memeriksa status notifikasi.');return}
   if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){renderPushStatus(false,'Browser ini belum mendukung push notification.');return}
   const registration=await navigator.serviceWorker.ready;
   const subscription=await registration.pushManager.getSubscription();
@@ -1180,7 +1184,10 @@ async function refreshPushStatus(){
   }
   renderPushStatus(!!subscription&&Notification.permission==='granted',undefined);
  }catch(error){renderPushStatus(false,'Status notifikasi belum bisa diperiksa.')}
+ finally{pushStatusChecking=false}
 }
+window.addEventListener('pageshow',()=>{if(user)refreshPushStatus()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user)refreshPushStatus()});
 async function enablePushNotifications(){
  const toggle=el('push-notification-toggle');toggle.disabled=true;
  try{
@@ -1236,7 +1243,6 @@ async function disablePushNotifications(){
  finally{toggle.disabled=false}
 }
 el('push-notification-toggle').addEventListener('change',event=>event.target.checked?enablePushNotifications():disablePushNotifications());
-refreshPushStatus();
  
 function checkFinancialNotifications(){if(!user)return;const today=new Date();today.setHours(0,0,0,0);const period=monthKey().slice(0,7);
  if(notificationPrefs.bills)recurringTransactions.filter(r=>r.type==='expense'&&String(r.category||'').toLowerCase()==='tagihan'&&r.last_month!==period).forEach(r=>sendFinancialNotification('bill-'+period+'-'+r.id,'Pengingat tagihan',r.name+' belum dicatat bulan ini · '+money(r.amount)));
@@ -1262,6 +1268,7 @@ async function boot(session){
  if(booting)return; booting=true;
  user=session.user;notificationPrefs={bills:true,goals:true,debts:true,budget:true,sound:true,...(user.user_metadata?.notification_preferences||{})};refreshPushStatus();debtRecords=Array.isArray(user.user_metadata?.debt_records)?user.user_metadata.debt_records:[];emergencyDepositTracking=user.user_metadata?.emergency_deposit_tracking&&typeof user.user_metadata.emergency_deposit_tracking==='object'?user.user_metadata.emergency_deposit_tracking:{month_key:'',monthly_deposited:0};renderDailyWisdom();renderNotificationSettings();categoryBudgets=Array.isArray(user.user_metadata?.category_budgets)?user.user_metadata.category_budgets.filter(x=>x&&typeof x.category==='string'&&Number(x.limit)>0).map(x=>({category:x.category,limit:Number(x.limit)})):[];budgetAlertHistory=Array.isArray(user.user_metadata?.budget_alert_history)?user.user_metadata.budget_alert_history.slice(0,50):[];budgetAlertStates=user.user_metadata?.budget_alert_states&&typeof user.user_metadata.budget_alert_states==='object'?{...user.user_metadata.budget_alert_states}:{};recurringTransactions=Array.isArray(user.user_metadata?.recurring_transactions)?user.user_metadata.recurring_transactions.filter(x=>x&&x.id&&x.name&&Number(x.amount)>0):[];const savedPlan=user.user_metadata?.salary_allocation;if(savedPlan&&Array.isArray(savedPlan.items)&&savedPlan.items.length===allocationDefaults.length){salaryPlan={total:Number(savedPlan.total)||1500000,mode:savedPlan.mode==='percentage'?'percentage':'fixed',items:savedPlan.items.map((x,i)=>({name:allocationDefaults[i].name,amount:Number(x.amount)||0}))}}else{salaryPlan={total:1500000,mode:'fixed',items:allocationDefaults.map(x=>({...x}))}}el('auth').classList.add('hidden');el('app').classList.remove('hidden');
  await loadAll();
+ await refreshPushStatus();
  booting=false;
 }
  
