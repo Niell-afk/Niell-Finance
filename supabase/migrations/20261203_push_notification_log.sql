@@ -4,7 +4,7 @@ create table if not exists public.push_notification_log (
   notification_key text not null,
   sent_date date not null default current_date,
   created_at timestamptz not null default now(),
-  unique (user_id, notification_key, sent_date)
+  unique (user_id, notification_key)
 );
 
 alter table public.push_notification_log enable row level security;
