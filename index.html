@@ -1156,7 +1156,7 @@ function sendFinancialNotification(key,title,body){if(notificationSeen(key)||!('
 function renderNotificationSettings(){['bills','goals','debts','budget','sound'].forEach(k=>{const x=el('notify-'+k);if(x)x.checked=!!notificationPrefs[k]})}
 async function saveNotificationSettings(){notificationPrefs={bills:el('notify-bills').checked,goals:el('notify-goals').checked,debts:el('notify-debts').checked,budget:el('notify-budget').checked,sound:el('notify-sound').checked};const {data,error}=await db.auth.updateUser({data:{...user.user_metadata,notification_preferences:notificationPrefs}});if(error){msg('notify-settings-msg','Gagal menyimpan: '+error.message);return}user=data.user||user;msg('notify-settings-msg','Pengaturan notifikasi berhasil disimpan.');checkFinancialNotifications()}
 el('save-notify-settings').onclick=saveNotificationSettings;
-const VAPID_PUBLIC_KEY='BEoYd4Fl1dRFA4gVTWYsc0hT67SP0osAPcrcwaxKTbFIvvgNgvj7Z22C9x9g1UhrLo_hB1n4n7sxv1gSmbjhC7w';
+const VAPID_PUBLIC_KEY='BDMdqPYkN-tIGuEfLZlDVvSpBl0xnwpqUQuPTfDFa8WUHD4LnIXBekiqmghpJqV5I4-wCcNrwNuSYkbkEAHm4MY';
 function urlBase64ToUint8Array(base64String){const padding='='.repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base64);return Uint8Array.from([...raw].map(ch=>ch.charCodeAt(0)))}
 function renderPushStatus(active,detail){
  const toggle=el('push-notification-toggle'),pill=el('notify-status-pill');
@@ -1178,7 +1178,7 @@ async function enablePushNotifications(){
  const toggle=el('push-notification-toggle');toggle.disabled=true;
  try{
   if(!user)throw new Error('Login terlebih dahulu.');
-  if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw new Error('Browser ini belum mendukung notifikasi push.');
+  if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw new Error('Browser ini belum mendukung push notification. Coba buka melalui Google Chrome, lalu tambahkan My Finance ke layar utama.');
   if(!window.isSecureContext)throw new Error('Notifikasi memerlukan koneksi HTTPS.');
   const permission=await Notification.requestPermission();
   if(permission!=='granted')throw new Error('Izin notifikasi belum diberikan. Periksa izin situs di pengaturan browser.');
@@ -1198,7 +1198,12 @@ async function enablePushNotifications(){
   const sub=subscription.toJSON();
   const {error}=await db.from('push_subscriptions').upsert({user_id:user.id,endpoint:sub.endpoint,p256dh:sub.keys.p256dh,auth:sub.keys.auth,platform:/iPhone|iPad|iPod/i.test(navigator.userAgent)?'ios':'web',updated_at:new Date().toISOString()},{onConflict:'endpoint'});
   if(error)throw error;
-  renderPushStatus(true,'Notifikasi aktif di perangkat ini.');
+  const {data:testResult,error:testError}=await db.functions.invoke('send-push',{body:{action:'test'}});
+  if(testError||!testResult?.ok){
+   renderPushStatus(false,'Perangkat sudah terdaftar, tetapi server pengirim belum siap. Periksa konfigurasi Edge Function Supabase.');
+   return;
+  }
+  renderPushStatus(true,'Notifikasi aktif. Tes berhasil dikirim ke perangkat ini.');
   checkFinancialNotifications();
  }catch(error){
   console.error('Push subscription error:',error);
