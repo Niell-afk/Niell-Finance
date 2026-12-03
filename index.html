@@ -1156,7 +1156,7 @@ function sendFinancialNotification(key,title,body){if(notificationSeen(key)||!('
 function renderNotificationSettings(){['bills','goals','debts','budget','sound'].forEach(k=>{const x=el('notify-'+k);if(x)x.checked=!!notificationPrefs[k]})}
 async function saveNotificationSettings(){notificationPrefs={bills:el('notify-bills').checked,goals:el('notify-goals').checked,debts:el('notify-debts').checked,budget:el('notify-budget').checked,sound:el('notify-sound').checked};const {data,error}=await db.auth.updateUser({data:{...user.user_metadata,notification_preferences:notificationPrefs}});if(error){msg('notify-settings-msg','Gagal menyimpan: '+error.message);return}user=data.user||user;msg('notify-settings-msg','Pengaturan notifikasi berhasil disimpan.');checkFinancialNotifications()}
 el('save-notify-settings').onclick=saveNotificationSettings;
-const VAPID_PUBLIC_KEY='BDMdqPYkN-tIGuEfLZlDVvSpBl0xnwpqUQuPTfDFa8WUHD4LnIXBekiqmghpJqV5I4-wCcNrwNuSYkbkEAHm4MY';
+// Public VAPID key is fetched securely from the Edge Function at activation time.
 function urlBase64ToUint8Array(base64String){const padding='='.repeat((4-base64String.length%4)%4);const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base64);return Uint8Array.from([...raw].map(ch=>ch.charCodeAt(0)))}
 function renderPushStatus(active,detail){
  const toggle=el('push-notification-toggle'),pill=el('notify-status-pill');
@@ -1196,17 +1196,32 @@ async function enablePushNotifications(){
   if(!window.isSecureContext)throw new Error('Notifikasi memerlukan koneksi HTTPS.');
   const permission=await Notification.requestPermission();
   if(permission!=='granted')throw new Error('Izin notifikasi belum diberikan. Periksa izin situs di pengaturan browser.');
+  const {data:keyData,error:keyError}=await db.functions.invoke('send-push',{body:{action:'public-key'}});
+  if(keyError||!keyData?.ok||!keyData?.publicKey)throw new Error('Server tidak dapat memberikan VAPID public key.');
+  const serverPublicKey=urlBase64ToUint8Array(keyData.publicKey);
   let registration=await navigator.serviceWorker.ready;
   if(!registration.active)throw new Error('Layanan aplikasi belum siap. Muat ulang aplikasi lalu coba lagi.');
   let subscription=await registration.pushManager.getSubscription();
+  if(subscription){
+   const currentKey=subscription.options?.applicationServerKey;
+   const currentBytes=currentKey?new Uint8Array(currentKey):new Uint8Array();
+   const sameKey=currentBytes.length===serverPublicKey.length&&currentBytes.every((value,index)=>value===serverPublicKey[index]);
+   if(!sameKey){
+    const oldEndpoint=subscription.endpoint;
+    const {error:deleteError}=await db.from('push_subscriptions').delete().eq('endpoint',oldEndpoint).eq('user_id',user.id);
+    if(deleteError)throw deleteError;
+    await subscription.unsubscribe();
+    subscription=null;
+   }
+  }
   if(!subscription){
    try{
-    subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+    subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:serverPublicKey});
    }catch(firstError){
     console.warn('Push subscribe attempt 1 failed:',firstError);
     await registration.update();
     registration=await navigator.serviceWorker.ready;
-    subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+    subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:serverPublicKey});
    }
   }
   const sub=subscription.toJSON();
