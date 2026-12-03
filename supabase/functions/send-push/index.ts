@@ -176,7 +176,7 @@ Deno.serve(async (req) => {
     }
     webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
     const authorization = req.headers.get("Authorization") || "";
-    const token = authorization.replace(/^Bearer\\s+/i, "");
+    const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : authorization;
     const payload = await req.json().catch(() => ({}));
 
     if (token === serviceRoleKey && payload.action === "daily") {
