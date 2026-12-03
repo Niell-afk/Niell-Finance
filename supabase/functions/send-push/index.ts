@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       ? payload.url
       : "/";
 
-    webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
+    if (vapidPublicKey && vapidPrivateKey) webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
 
     const subscriptionsResponse = await fetch(
       `${supabaseUrl}/rest/v1/push_subscriptions?user_id=eq.${encodeURIComponent(user.id)}&select=endpoint,p256dh,auth`,
