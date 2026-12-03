@@ -4,13 +4,13 @@
 
 Set these secrets in Supabase Dashboard → Edge Functions → Secrets:
 
-- `VAPID_PUBLIC_KEY`: public key from the app's `index.html`
+- `VAPID_PUBLIC_KEY`: `BDMdqPYkN-tIGuEfLZlDVvSpBl0xnwpqUQuPTfDFa8WUHD4LnIXBekiqmghpJqV5I4-wCcNrwNuSYkbkEAHm4MY`
 - `VAPID_PRIVATE_KEY`: private key supplied by the project owner outside GitHub
 - `VAPID_SUBJECT`: `https://niell-afk.github.io/Niell-Finance/`
 
 Supabase provides `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions.
 
-Deploy the function directory `supabase/functions/send-push` as function name `send-push`. Keep JWT verification enabled. The function accepts the user's access token for test sends and the service-role token for scheduled daily sends.
+Deploy the function as `send-push` with JWT verification enabled. A GitHub Actions workflow is included; add a repository secret named `SUPABASE_ACCESS_TOKEN` using a Supabase Personal Access Token. The workflow deploys this function whenever its source changes on `main`, and can also be started manually from GitHub → Actions. The function accepts the user's access token for test sends and the service-role token for scheduled daily sends.
 
 ## Database migration
 
