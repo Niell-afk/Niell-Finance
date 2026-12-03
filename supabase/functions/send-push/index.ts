@@ -141,9 +141,8 @@ async function runDailyReminders() {
       if (prefs.budget && Array.isArray(meta.category_budgets) && meta.category_budgets.length) {
         const q = new URLSearchParams({
           select: "category,amount", user_id: `eq.${userId}`, type: "eq.expense",
-          date: `gte.${firstDay}`,
+          and: `(date.gte.${firstDay},date.lte.${today.date})`,
         });
-        q.append("date", `lte.${today.date}`);
         const expenses = await rest(`transactions?${q}`);
         for (const budget of meta.category_budgets) {
           const limit = Number(budget.limit || 0);
