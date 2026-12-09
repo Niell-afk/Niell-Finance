@@ -515,6 +515,20 @@ body:has(#auth:not(.hidden)){
  #auth *,#auth *:before,#auth *:after{transition:none!important;animation:none!important}
 }
 
+
+/* Dashboard typography: one clear page title, compact panel headings */
+#dashboard .dash-welcome{justify-content:flex-end;margin:0 0 14px;padding:0;border:0;min-height:0}
+#dashboard .dash-card-head{margin-bottom:12px;padding-top:2px;min-height:28px}
+#dashboard .dash-card-head h3{font-size:14px;font-weight:700;letter-spacing:-.01em}
+#dashboard .dash-stat span{font-size:12px}
+#dashboard .dash-chart-card,#dashboard .dash-target-card{min-height:280px}
+#dashboard .dash-card-head .pill{font-size:11px}
+#dashboard .finance-health-card .dash-card-head h3{font-size:14px}
+@media(max-width:680px){
+ #dashboard .dash-welcome{margin-bottom:12px}
+ #dashboard .dash-card-head h3{font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -545,9 +559,9 @@ body:has(#auth:not(.hidden)){
 <main class="main">
 <div class="top"><div><h1 id="pagetitle">Dashboard</h1><div class="muted" id="welcome">Data tersinkron melalui Supabase</div></div></div>
 <section id="dashboard" class="page">
-<div class="page-intro"><div><h2>Ringkasan keuangan</h2><p>Pantau saldo, arus kas, dan perkembangan targetmu dari satu tempat.</p></div></div>
+
  
-<div class="dash-welcome"><div><h1>Ringkasan aktivitas</h1><p>Pantau perkembangan keuanganmu tanpa perlu menampilkan nama akun.</p></div><div class="dash-meta"><span class="dash-month" id="dashboardmonth">▣ Bulan ini</span><button class="dash-install" id="installapp" type="button" hidden>＋ Pasang aplikasi</button><span class="dash-sync"><i></i> Data tersinkron</span></div></div>
+<div class="dash-welcome"><div class="dash-meta"><span class="dash-month" id="dashboardmonth">▣ Bulan ini</span><button class="dash-install" id="installapp" type="button" hidden>＋ Pasang aplikasi</button><span class="dash-sync"><i></i> Data tersinkron</span></div></div>
 <div id="dashboardbudgetalerts"></div>
 <div class="dash-stats">
  <div class="dash-stat balance"><div class="dash-stat-icon">▣</div><div><span>Saldo Total</span><strong id="total">Rp0</strong><small id="dashbalancehint">Saldo seluruh dompet</small></div><div class="dash-spark spark-blue" aria-hidden="true"><svg viewBox="0 0 120 48" preserveAspectRatio="none"><path d="M2 39 L18 34 L29 38 L43 25 L55 31 L69 14 L81 22 L96 8 L118 3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
