@@ -543,6 +543,14 @@ body:has(#auth:not(.hidden)){
 .dash-greeting .dash-overview-main>strong{font-size:19px;line-height:1.3}
 .dash-greeting .dash-overview-main p{margin-top:4px;font-size:12px}
 
+
+/* Friendly Gen Z greeting */
+.dash-greeting{display:flex;align-items:center;gap:16px}
+.dash-greeting-emoji{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:rgba(79,140,255,.14);border:1px solid rgba(105,157,255,.18);font-size:25px}
+.dash-greeting .dash-overview-main>strong{font-size:19px}
+.dash-greeting .dash-overview-main p{font-size:12px}
+@media(max-width:560px){.dash-greeting-emoji{width:42px;height:42px;flex-basis:42px;font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -575,7 +583,7 @@ body:has(#auth:not(.hidden)){
 <section id="dashboard" class="page">
 
  
-<div class="dash-overview dash-greeting" id="dashoverview"><div class="dash-overview-main"><span class="dash-overview-kicker">MY FINANCE</span><strong id="dashoverviewtitle">Selamat datang!</strong><p id="dashoverviewtext">Semoga harimu berjalan lancar.</p></div></div>
+<div class="dash-overview dash-greeting" id="dashoverview"><div class="dash-greeting-emoji" id="dashgreetingemoji" aria-hidden="true">✨</div><div class="dash-overview-main"><span class="dash-overview-kicker">MY FINANCE</span><strong id="dashoverviewtitle">Selamat datang!</strong><p id="dashoverviewtext">Semoga harimu berjalan lancar.</p></div></div>
 <div class="dash-welcome"><div class="dash-meta"><span class="dash-month" id="dashboardmonth">▣ Bulan ini</span><button class="dash-install" id="installapp" type="button" hidden>＋ Pasang aplikasi</button></div></div>
 <div id="dashboardbudgetalerts"></div>
 <div class="dash-stats">
@@ -1102,9 +1110,12 @@ function renderCashflow(currentMonthTransactions){
 
 function renderDashboardOverview(){
  const hour=new Date().getHours();
- const greeting=hour<11?'Selamat pagi!':hour<15?'Selamat siang!':hour<18?'Selamat sore!':'Selamat malam!';
- el('dashoverviewtitle').textContent=greeting;
- el('dashoverviewtext').textContent='Selamat datang kembali di My Finance.';
+ const greeting=hour<11?'Selamat pagi,':hour<15?'Selamat siang,':hour<18?'Selamat sore,':'Selamat malam,';
+ const emoji=hour<11?'🌤️':hour<15?'☀️':hour<18?'🌇':'🌙';
+ const username=String(user?.user_metadata?.username||user?.email?.split('@')[0]||'teman').trim();
+ el('dashgreetingemoji').textContent=emoji;
+ el('dashoverviewtitle').textContent=greeting+' '+username+'!';
+ el('dashoverviewtext').textContent='Semoga harimu lancar. Gas pelan-pelan, yang penting konsisten ✨';
 }
 function renderFinancialHealth(){
  const current=new Date(),month=current.getMonth(),year=current.getFullYear();
