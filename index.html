@@ -529,6 +529,14 @@ body:has(#auth:not(.hidden)){
  #dashboard .dash-card-head h3{font-size:13px}
 }
 
+
+/* Compact dashboard overview strip */
+.dash-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);gap:20px;align-items:center;margin:0 0 16px;padding:16px 19px;border:1px solid rgba(83,145,225,.24);border-radius:16px;background:linear-gradient(105deg,rgba(22,43,73,.88),rgba(14,27,47,.78));box-shadow:inset 0 1px 0 rgba(145,185,245,.035)}
+.dash-overview-main{min-width:0}.dash-overview-kicker{display:block;margin-bottom:5px;color:#78aaff;font-size:9px;font-weight:800;letter-spacing:.13em}.dash-overview-main>strong{display:block;color:#edf4ff;font-size:15px;line-height:1.35;letter-spacing:-.015em}.dash-overview-main p{margin:4px 0 0;color:#9fb2d1;font-size:11px;line-height:1.45}
+.dash-overview-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dash-overview-metrics>div{min-width:0;padding-left:13px;border-left:1px solid rgba(110,151,210,.2)}.dash-overview-metrics span{display:block;color:#8fa5c7;font-size:10px;margin-bottom:4px}.dash-overview-metrics strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e4edfc;font-size:13px;font-weight:750}
+@media(max-width:900px){.dash-overview{grid-template-columns:1fr;gap:13px}.dash-overview-metrics>div:first-child{padding-left:0;border-left:0}}
+@media(max-width:560px){.dash-overview{padding:14px;gap:12px}.dash-overview-metrics{gap:7px}.dash-overview-metrics>div{padding-left:8px}.dash-overview-metrics span{font-size:9px}.dash-overview-metrics strong{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -561,6 +569,7 @@ body:has(#auth:not(.hidden)){
 <section id="dashboard" class="page">
 
  
+<div class="dash-overview" id="dashoverview" aria-live="polite"><div class="dash-overview-main"><span class="dash-overview-kicker">GAMBARAN BULAN INI</span><strong id="dashoverviewtitle">Memuat ringkasan...</strong><p id="dashoverviewtext">Menghitung aktivitas dari transaksi yang tercatat.</p></div><div class="dash-overview-metrics"><div><span>Transaksi</span><strong id="dashoverviewcount">0</strong></div><div><span>Kategori utama</span><strong id="dashoverviewcategory">—</strong></div><div><span>Target aktif</span><strong id="dashoverviewgoals">0</strong></div></div></div>
 <div class="dash-welcome"><div class="dash-meta"><span class="dash-month" id="dashboardmonth">▣ Bulan ini</span><button class="dash-install" id="installapp" type="button" hidden>＋ Pasang aplikasi</button><span class="dash-sync"><i></i> Data tersinkron</span></div></div>
 <div id="dashboardbudgetalerts"></div>
 <div class="dash-stats">
@@ -902,7 +911,7 @@ function render(){
  el('expense').textContent=money(mt.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0));
  el('recent').innerHTML=transactions.slice(0,5).map(t=>{const income=t.type==='income',icon=income?'↗':(/makan|minum/i.test(t.category||t.name)?'♨':/game|top up/i.test(t.category||t.name)?'🎮':/invest/i.test(t.category||t.name)?'▥':'•');return '<div class="dash-recent-row"><div class="dash-recent-icon">'+icon+'</div><div><div class="dash-recent-name">'+esc(t.name||'Transaksi')+'</div><div class="dash-recent-sub">'+esc(t.category||'Lainnya')+' · '+esc(t.date||'')+'</div></div><div class="dash-recent-amount '+(income?'pos':'neg')+'">'+(income?'+':'−')+money(t.amount)+'</div></div>'}).join('')||'<div class="muted">Belum ada transaksi.</div>';
  el('dashboardmonth').textContent=new Intl.DateTimeFormat('id-ID',{month:'short',year:'numeric'}).format(new Date());
- renderDashboardTargets();renderFinancialHealth();
+ renderDashboardTargets();renderDashboardOverview(mt);renderFinancialHealth();
  renderGoals();renderInvestments();renderEmergency();renderMonthlyAllocation();renderSalaryAllocation();renderCashflow(mt);renderSpendingBreakdown(mt);renderStatistics();renderSettings();
 }
  
@@ -1083,6 +1092,24 @@ function renderCashflow(currentMonthTransactions){
   node.addEventListener('blur',()=>{tip.style.display='none'});
   node.addEventListener('click',()=>show(index));
  });
+}
+
+function renderDashboardOverview(monthRows){
+ const rows=Array.isArray(monthRows)?monthRows:[];
+ const income=rows.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount||0),0);
+ const expenseRows=rows.filter(t=>t.type==='expense');
+ const expense=expenseRows.reduce((s,t)=>s+Number(t.amount||0),0);
+ const net=income-expense;
+ const categories={};expenseRows.forEach(t=>{const key=t.category||'Lainnya';categories[key]=(categories[key]||0)+Number(t.amount||0)});
+ const top=Object.entries(categories).sort((a,b)=>b[1]-a[1])[0];
+ const activeGoals=goals.filter(g=>Number(g.target_amount||0)>0&&Number(g.current_amount||0)<Number(g.target_amount||0)).length;
+ const title=rows.length===0?'Belum ada aktivitas bulan ini':net<0?'Pengeluaran lebih besar dari pemasukan':net>0?'Arus kas bulan ini masih positif':'Pemasukan dan pengeluaran seimbang';
+ const detail=rows.length===0?'Catat transaksi untuk mulai melihat pola keuanganmu.':net<0?'Selisih saat ini '+money(Math.abs(net))+'. Cek kategori pengeluaran terbesar.':net>0?'Sisa arus kas '+money(net)+' dari transaksi bulan ini.':'Total pemasukan dan pengeluaran bulan ini sama.';
+ el('dashoverviewtitle').textContent=title;
+ el('dashoverviewtext').textContent=detail;
+ el('dashoverviewcount').textContent=String(rows.length);
+ el('dashoverviewcategory').textContent=top?top[0]:'Belum ada';
+ el('dashoverviewgoals').textContent=String(activeGoals);
 }
 function renderFinancialHealth(){
  const current=new Date(),month=current.getMonth(),year=current.getFullYear();
