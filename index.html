@@ -551,6 +551,30 @@ body:has(#auth:not(.hidden)){
 .dash-greeting .dash-overview-main p{font-size:12px}
 @media(max-width:560px){.dash-greeting-emoji{width:42px;height:42px;flex-basis:42px;font-size:22px}}
 
+
+/* Unified typography scale across every page */
+:root{--page-title-size:22px;--section-title-size:16px;--subsection-title-size:14px}
+.top h1,.page-intro h2{
+ font-size:var(--page-title-size)!important;
+ line-height:1.25!important;
+ font-weight:800!important;
+ letter-spacing:-.035em!important;
+ margin-top:0!important;
+}
+.page-intro h2{margin-bottom:5px!important}
+.page h3,.page .card h3,.page .card h4,.page .stats-section-head h3{
+ font-size:var(--section-title-size)!important;
+ line-height:1.35!important;
+ font-weight:750!important;
+ letter-spacing:-.02em!important;
+}
+.page h4,.page .card h4{font-size:var(--subsection-title-size)!important}
+@media(max-width:680px){
+ .top h1,.page-intro h2{font-size:20px!important}
+ .page h3,.page .card h3,.page .card h4,.page .stats-section-head h3{font-size:15px!important}
+ .page h4,.page .card h4{font-size:14px!important}
+}
+
 </style>
 </head>
 <body>
