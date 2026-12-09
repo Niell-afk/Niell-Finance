@@ -1109,13 +1109,31 @@ function renderCashflow(currentMonthTransactions){
 }
 
 function renderDashboardOverview(){
- const hour=new Date().getHours();
+ const now=new Date(),hour=now.getHours();
  const greeting=hour<11?'Selamat pagi,':hour<15?'Selamat siang,':hour<18?'Selamat sore,':'Selamat malam,';
  const emoji=hour<11?'🌤️':hour<15?'☀️':hour<18?'🌇':'🌙';
  const username=String(user?.user_metadata?.username||user?.email?.split('@')[0]||'teman').trim();
+ const dailyLines=[
+  'Pelan-pelan juga tetap maju. Jangan berhenti ✨',
+  'Satu langkah kecil hari ini tetap berarti 🚀',
+  'Fokus sama progres, bukan kecepatan 🌱',
+  'Hari baru, kesempatan baru. Gas! ⚡',
+  'Nggak harus sempurna, yang penting mulai 💫',
+  'Konsisten dulu, hasil menyusul 🎯',
+  'Istirahat boleh, menyerah jangan 🌙',
+  'Bikin hari ini jadi sedikit lebih baik ☀️',
+  'Jangan bandingkan prosesmu dengan orang lain 🧩',
+  'Sedikit demi sedikit, lama-lama jadi bukit 🏔️',
+  'Tetap tenang, atur prioritas, lanjutkan 🔥',
+  'Progress kecil tetap layak dirayakan 🎉',
+  'Ambil jeda kalau perlu, lalu lanjut lagi 🌿',
+  'Masa depan dibangun dari kebiasaan hari ini 🛠️'
+ ];
+ const dayNumber=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const dailyLine=dailyLines[((dayNumber%dailyLines.length)+dailyLines.length)%dailyLines.length];
  el('dashgreetingemoji').textContent=emoji;
  el('dashoverviewtitle').textContent=greeting+' '+username+'!';
- el('dashoverviewtext').textContent='Semoga harimu lancar. Gas pelan-pelan, yang penting konsisten ✨';
+ el('dashoverviewtext').textContent=dailyLine;
 }
 function renderFinancialHealth(){
  const current=new Date(),month=current.getMonth(),year=current.getFullYear();
