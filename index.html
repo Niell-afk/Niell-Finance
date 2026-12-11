@@ -444,6 +444,36 @@ body > #dialogbackdrop .dialog-box{
 .settings-logout-button{background:rgba(255,94,123,.13);border:1px solid rgba(255,113,140,.32);color:#ff9cad;min-width:100px}
 @media(max-width:760px){.settings-grid{grid-template-columns:1fr}.settings-card{padding:18px}.settings-logout{padding:16px;align-items:flex-start}}
 
+/* Ensure no app/dialog layer can intercept taps while login is visible */
+body:has(> #auth:not(.hidden)) > #app,
+body:has(> #auth:not(.hidden)) > #app *{
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+body:has(> #auth:not(.hidden)) > #dialogbackdrop{
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+body:has(> #auth:not(.hidden)) > #auth{
+ position:relative!important;
+ z-index:2147483000!important;
+ pointer-events:auto!important;
+}
+body:has(> #auth:not(.hidden)) > #auth *{
+ pointer-events:auto!important;
+}
+@media(max-width:680px){
+ body:has(> #auth:not(.hidden)){overflow-x:hidden}
+ body:has(> #auth:not(.hidden)) > #auth{
+  width:calc(100% - 24px)!important;
+  max-width:490px!important;
+  margin:18px auto 28px!important;
+  isolation:isolate!important;
+ }
+}
+ 
 /* Mobile login interaction safeguard */
 #auth.auth:not(.hidden){
  position:relative!important;
