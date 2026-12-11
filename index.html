@@ -444,6 +444,31 @@ body > #dialogbackdrop .dialog-box{
 .settings-logout-button{background:rgba(255,94,123,.13);border:1px solid rgba(255,113,140,.32);color:#ff9cad;min-width:100px}
 @media(max-width:760px){.settings-grid{grid-template-columns:1fr}.settings-card{padding:18px}.settings-logout{padding:16px;align-items:flex-start}}
 
+/* Mobile login interaction safeguard */
+#auth.auth:not(.hidden){
+ position:relative!important;
+ z-index:100001!important;
+ pointer-events:auto!important;
+ touch-action:pan-y!important;
+}
+#auth.auth:not(.hidden) button,
+#auth.auth:not(.hidden) input,
+#auth.auth:not(.hidden) label,
+#auth.auth:not(.hidden) .password-wrap{
+ position:relative;
+ z-index:1;
+ pointer-events:auto!important;
+ touch-action:manipulation;
+}
+#app.app.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:680px){
+ #auth.auth:not(.hidden){isolation:isolate;transform:none!important;filter:none!important}
+ #auth.auth:not(.hidden) #showlogin,
+ #auth.auth:not(.hidden) #showsignup,
+ #auth.auth:not(.hidden) #togglepassword,
+ #auth.auth:not(.hidden) #authsubmit{min-height:48px;cursor:pointer}
+}
+ 
 /* Login lobby polish: clearer hierarchy, calmer spacing, mobile-first controls */
 body:has(#auth:not(.hidden)){
  min-height:100svh;
