@@ -160,7 +160,8 @@ body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-he
 @media(min-width:681px){.side{width:248px;min-width:248px}.nav button{min-height:46px}.brand{margin-bottom:38px}}
 /* Desktop app layout: keep sidebar beside content even when browser zoom reduces CSS viewport width. */
 @media (min-width:520px) and (min-height:500px) and (pointer:fine){
-  #app.app{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;align-items:stretch!important}
+  #app.app:not(.hidden){display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;align-items:stretch!important}
+  #app.app.hidden{display:none!important}
   #app.app>.side{position:sticky!important;top:0!important;width:248px!important;min-width:248px!important;height:100vh!important;min-height:100vh!important}
   #app.app>.main{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:32px clamp(18px,3vw,42px)!important}
 }
