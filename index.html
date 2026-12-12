@@ -651,6 +651,24 @@ body:has(#auth:not(.hidden)){
 .install-help-steps p{margin:6px 0 0;color:#a9bad3;font-size:13px;line-height:1.55}
 .install-help-note{padding:10px 12px;border-radius:10px;background:#1a2b42;color:#a9bad3;font-size:12px}
 .install-help-done{width:100%;margin-top:8px}
+
+/* Login touch-layer recovery: keep the login card in the top viewport layer */
+@media(max-width:680px){
+ body:has(> #auth:not(.hidden)){position:relative!important;isolation:isolate!important;min-height:100dvh!important}
+ body:has(> #auth:not(.hidden)) > #auth{
+  position:relative!important;z-index:2147483647!important;
+  transform:translateZ(0)!important;filter:none!important;
+  pointer-events:auto!important;touch-action:pan-y!important;
+ }
+ body:has(> #auth:not(.hidden)) > #app,
+ body:has(> #auth:not(.hidden)) > #dialogbackdrop{display:none!important}
+ #auth.auth:not(.hidden),#auth.auth:not(.hidden) *{
+  pointer-events:auto!important;
+ }
+ #auth.auth:not(.hidden) button,#auth.auth:not(.hidden) input{
+  touch-action:manipulation!important;
+ }
+}
 </style>
 </head>
 <body>
