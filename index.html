@@ -692,6 +692,22 @@ body:has(#auth:not(.hidden))>#loginNightScene{z-index:0}
 @media(max-width:680px){
  #loginNightScene svg{width:100%;height:100%;object-fit:cover}
 }
+
+/* Use the uploaded moonlit lake artwork as the login background */
+#loginNightScene{
+ background:
+  linear-gradient(180deg,rgba(3,9,20,.22),rgba(3,9,20,.42)),
+  url("./Moonlit%20Alpine%20Lake%20Under%20the%20Milky%20Way.png") center center / cover no-repeat!important;
+}
+#loginNightScene svg{display:none!important}
+#auth.auth{
+ background:linear-gradient(155deg,rgba(13,27,48,.88),rgba(5,13,26,.91) 78%)!important;
+ -webkit-backdrop-filter:blur(10px);
+ backdrop-filter:blur(10px);
+}
+@media(max-width:680px){
+ #loginNightScene{background-position:58% center!important}
+}
 </style>
 </head>
 <body>
