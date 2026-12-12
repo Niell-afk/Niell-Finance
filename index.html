@@ -682,9 +682,37 @@ body:has(#auth:not(.hidden)){
  background:transparent!important;border:0!important;box-shadow:none!important;
 }
 #auth .password-wrap .password-toggle:hover{background:rgba(93,145,220,.12)!important}
+
+/* Clear, sharp moonlit landscape behind the login card */
+#loginNightScene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#loginNightScene svg{display:block;width:100%;height:100%;min-height:100svh}
+body:has(#auth:not(.hidden)){background:#071225!important;isolation:isolate}
+body:has(#auth:not(.hidden))>#auth{position:relative;z-index:2}
+body:has(#auth:not(.hidden))>#loginNightScene{z-index:0}
+@media(max-width:680px){
+ #loginNightScene svg{width:100%;height:100%;object-fit:cover}
+}
 </style>
 </head>
 <body>
+<div id="loginNightScene" aria-hidden="true">
+ <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1000" fill="#071225"/>
+  <path d="M0 0H1600V600Q1280 520 1050 620T520 590T0 650Z" fill="#0b1c37"/>
+  <g fill="#dceaff">
+   <circle cx="130" cy="132" r="2.5"/><circle cx="260" cy="225" r="2"/><circle cx="390" cy="105" r="2.2"/><circle cx="520" cy="190" r="1.8"/><circle cx="710" cy="90" r="2"/><circle cx="870" cy="180" r="2.2"/><circle cx="1030" cy="100" r="1.8"/><circle cx="1190" cy="210" r="2"/><circle cx="1370" cy="120" r="2.4"/><circle cx="1510" cy="260" r="1.8"/><circle cx="180" cy="360" r="1.8"/><circle cx="440" cy="330" r="2"/><circle cx="760" cy="310" r="1.8"/><circle cx="1120" cy="350" r="2"/><circle cx="1450" cy="390" r="2"/>
+  </g>
+  <g stroke="#dceaff" stroke-width="2" opacity=".8"><path d="M330 135v12m-6-6h12M980 255v10m-5-5h10M1260 90v12m-6-6h12"/></g>
+  <circle cx="1270" cy="250" r="92" fill="#f4e9c8"/>
+  <circle cx="1238" cy="220" r="14" fill="#d9d0b8"/><circle cx="1302" cy="278" r="19" fill="#ddd3ba"/><circle cx="1298" cy="205" r="8" fill="#d9d0b8"/>
+  <path d="M0 650L190 500 330 610 510 430 710 650 900 490 1080 650 1260 470 1450 640 1600 520V1000H0Z" fill="#142c4b"/>
+  <path d="M0 730L220 610 410 735 650 560 860 750 1080 610 1280 760 1460 620 1600 710V1000H0Z" fill="#0d2039"/>
+  <path d="M0 825Q250 750 470 830T900 820T1320 800T1600 830V1000H0Z" fill="#09182c"/>
+  <path d="M0 900Q300 840 600 900T1200 890T1600 900V1000H0Z" fill="#061222"/>
+  <g fill="#b8d5ff" opacity=".8"><circle cx="180" cy="780" r="2"/><circle cx="330" cy="850" r="2"/><circle cx="1110" cy="790" r="2"/><circle cx="1430" cy="850" r="2"/></g>
+ </svg>
+</div>
+
 <div id="auth" class="card auth">
 <div class="auth-brand"><span class="auth-brand-mark"><img src="./my-finance-logo.jpg" alt=""></span><span><strong>MY FINANCE</strong><small>PERSONAL MONEY MANAGER</small></span></div>
 <div class="auth-heading"><span class="auth-kicker">KEUANGAN LEBIH TERATUR</span><h1>Selamat datang</h1><p>Masuk untuk melanjutkan pengelolaan keuangan pribadimu.</p></div>
