@@ -1501,32 +1501,17 @@ el('restorefile').onchange=async ev=>{
  }catch(err){msg('backupmsg','Restore gagal: '+err.message)}finally{ev.target.value=''}
 };
 el('exportpdf').onclick=()=>{
- const from=el('reportfrom').value,to=el('reportto').value;
- if(!from||!to||from>to){msg('pdfmsg','Pilih rentang bulan yang valid.');return}
- const rows=transactions.filter(t=>String(t.date||'').slice(0,7)>=from&&String(t.date||'').slice(0,7)<=to).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- const inc=rows.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount||0),0),out=rows.filter(t=>t.type==='expense').reduce((a,t)=>a+Number(t.amount||0),0);
- const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const body=rows.map(t=>'<tr><td>'+safe(t.date)+'</td><td>'+safe(t.name)+'</td><td>'+safe(t.category)+'</td><td>'+(t.type==='income'?'Pemasukan':'Pengeluaran')+'</td><td>'+money(t.amount)+'</td></tr>').join('');
- const w=window.open('','_blank');if(!w){msg('pdfmsg','Pop-up diblokir. Izinkan pop-up untuk situs ini.');return}
- w.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan My Finance</title><style>body{font:12px Arial;padding:28px;color:#182238}h1{margin-bottom:4px}.summary{display:flex;gap:12px;margin:20px 0}.box{border:1px solid #ccd3df;padding:12px;flex:1}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}th{background:#eef2f8}</style></head><body><h1>My Finance</h1><p>Laporan '+safe(from)+' sampai '+safe(to)+'</p><div class="summary"><div class="box">Pemasukan<br><b>'+money(inc)+'</b></div><div class="box">Pengeluaran<br><b>'+money(out)+'</b></div><div class="box">Selisih<br><b>'+money(inc-out)+'</b></div></div><p>Jumlah transaksi: '+rows.length+'</p><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Kategori</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody>'+body+'</tbody></table><script>window.onload=function(){window.print()}<\/script><div class="install-help-backdrop" id="installHelpModal" aria-hidden="true">
- <section class="install-help-card" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
-  <button class="install-help-close" type="button" data-close-install-help aria-label="Tutup">×</button>
-  <span class="install-help-icon">↗</span>
-  <h2 id="installHelpTitle">Pasang My Finance</h2>
-  <p class="muted">Tambahkan My Finance ke layar utama agar bisa dibuka seperti aplikasi.</p>
-  <div class="install-help-steps">
-   <div><strong>Android · Chrome</strong><p>Buka menu ⋮ di kanan atas, pilih <b>Install app</b> atau <b>Tambahkan ke layar utama</b>, lalu konfirmasi.</p></div>
-   <div><strong>iPhone · Safari</strong><p>Tekan tombol Bagikan, pilih <b>Add to Home Screen</b>, lalu tekan Add.</p></div>
-   <div><strong>Komputer · Chrome / Edge</strong><p>Klik ikon instalasi di sisi kanan address bar, atau buka menu browser lalu pilih <b>Install My Finance</b>.</p></div>
-  </div>
-  <p class="install-help-note">Instalasi ini memasang versi PWA. Ini bukan file APK terpisah.</p>
-  <button type="button" class="install-help-done" data-close-install-help>Mengerti</button>
- </section>
-</div>
-</body></html>');
- w.document.close();msg('pdfmsg','Pilih Save as PDF pada dialog cetak.');
+  const from=el('reportfrom').value,to=el('reportto').value;
+  if(!from||!to||from>to){msg('pdfmsg','Pilih rentang bulan yang valid.');return}
+  const rows=transactions.filter(t=>String(t.date||'').slice(0,7)>=from&&String(t.date||'').slice(0,7)<=to).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const inc=rows.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount||0),0),out=rows.filter(t=>t.type==='expense').reduce((a,t)=>a+Number(t.amount||0),0);
+  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const body=rows.map(t=>'<tr><td>'+safe(t.date)+'</td><td>'+safe(t.name)+'</td><td>'+safe(t.category)+'</td><td>'+(t.type==='income'?'Pemasukan':'Pengeluaran')+'</td><td>'+money(t.amount)+'</td></tr>').join('');
+  const w=window.open('','_blank');if(!w){msg('pdfmsg','Pop-up diblokir. Izinkan pop-up untuk situs ini.');return}
+  w.document.write('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan My Finance</title><style>body{font:12px Arial;padding:28px;color:#182238}h1{margin-bottom:4px}.summary{display:flex;gap:12px;margin:20px 0}.box{border:1px solid #ccd3df;padding:12px;flex:1}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}th{background:#eef2f8}</style></head><body><h1>My Finance</h1><p>Laporan '+safe(from)+' sampai '+safe(to)+'</p><div class="summary"><div class="box">Pemasukan<br><b>'+money(inc)+'</b></div><div class="box">Pengeluaran<br><b>'+money(out)+'</b></div><div class="box">Selisih<br><b>'+money(inc-out)+'</b></div></div><p>Jumlah transaksi: '+rows.length+'</p><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Kategori</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody>'+body+'</tbody></table><script>window.onload=function(){window.print()}<\/script></body></html>');
+  w.document.close();msg('pdfmsg','Pilih Save as PDF pada dialog cetak.');
 };
- 
+  
 el('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 function renderDebts(){
@@ -1929,6 +1914,21 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')niellCloseIn
 window.addEventListener('load',niellUpdateInstallButton);
 
 </script>
+<div class="install-help-backdrop" id="installHelpModal" aria-hidden="true">
+  <section class="install-help-card" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+   <button class="install-help-close" type="button" data-close-install-help aria-label="Tutup">×</button>
+   <span class="install-help-icon">↗</span>
+   <h2 id="installHelpTitle">Pasang My Finance</h2>
+   <p class="muted">Tambahkan My Finance ke layar utama agar bisa dibuka seperti aplikasi.</p>
+   <div class="install-help-steps">
+    <div><strong>Android · Chrome</strong><p>Buka menu ⋮ di kanan atas, pilih <b>Install app</b> atau <b>Tambahkan ke layar utama</b>, lalu konfirmasi.</p></div>
+    <div><strong>iPhone · Safari</strong><p>Tekan tombol Bagikan, pilih <b>Add to Home Screen</b>, lalu tekan Add.</p></div>
+    <div><strong>Komputer · Chrome / Edge</strong><p>Klik ikon instalasi di sisi kanan address bar, atau buka menu browser lalu pilih <b>Install My Finance</b>.</p></div>
+   </div>
+   <p class="install-help-note">Instalasi ini memasang versi PWA. Ini bukan file APK terpisah.</p>
+   <button type="button" class="install-help-done" data-close-install-help>Mengerti</button>
+  </section>
+ </div>
 </body>
 </html>
  
