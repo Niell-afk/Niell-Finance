@@ -708,6 +708,10 @@ body:has(#auth:not(.hidden))>#loginNightScene{z-index:0}
 @media(max-width:680px){
  #loginNightScene{background-position:58% center!important}
 }
+
+/* Keep the scenic artwork exclusive to the signed-out login screen */
+#loginNightScene{display:none!important}
+body:has(> #auth:not(.hidden)) > #loginNightScene{display:block!important}
 </style>
 </head>
 <body>
