@@ -696,20 +696,42 @@ body:has(#auth:not(.hidden))>#loginNightScene{z-index:0}
 </head>
 <body>
 <div id="loginNightScene" aria-hidden="true">
- <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1600" height="1000" fill="#071225"/>
-  <path d="M0 0H1600V600Q1280 520 1050 620T520 590T0 650Z" fill="#0b1c37"/>
-  <g fill="#dceaff">
-   <circle cx="130" cy="132" r="2.5"/><circle cx="260" cy="225" r="2"/><circle cx="390" cy="105" r="2.2"/><circle cx="520" cy="190" r="1.8"/><circle cx="710" cy="90" r="2"/><circle cx="870" cy="180" r="2.2"/><circle cx="1030" cy="100" r="1.8"/><circle cx="1190" cy="210" r="2"/><circle cx="1370" cy="120" r="2.4"/><circle cx="1510" cy="260" r="1.8"/><circle cx="180" cy="360" r="1.8"/><circle cx="440" cy="330" r="2"/><circle cx="760" cy="310" r="1.8"/><circle cx="1120" cy="350" r="2"/><circle cx="1450" cy="390" r="2"/>
+ <svg viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <linearGradient id="skyHD" x2="0" y2="1"><stop stop-color="#020817"/><stop offset=".48" stop-color="#09234a"/><stop offset="1" stop-color="#174a80"/></linearGradient>
+   <radialGradient id="moonHD"><stop stop-color="#fffef1"/><stop offset=".72" stop-color="#e4edff"/><stop offset="1" stop-color="#9ebfe9"/></radialGradient>
+   <linearGradient id="mountainBack" x2="0" y2="1"><stop stop-color="#315b8d"/><stop offset="1" stop-color="#102b50"/></linearGradient>
+   <linearGradient id="mountainFront" x2="0" y2="1"><stop stop-color="#183d66"/><stop offset="1" stop-color="#06162d"/></linearGradient>
+   <linearGradient id="waterHD" x2="0" y2="1"><stop stop-color="#245f91"/><stop offset=".38" stop-color="#0c3159"/><stop offset="1" stop-color="#041329"/></linearGradient>
+   <linearGradient id="reflectionHD" x2="0" y2="1"><stop stop-color="#d8eaff" stop-opacity=".85"/><stop offset="1" stop-color="#66b9ff" stop-opacity="0"/></linearGradient>
+   <pattern id="starsHD" width="220" height="180" patternUnits="userSpaceOnUse"><circle cx="18" cy="22" r="1.5" fill="#fff"/><circle cx="78" cy="66" r="1" fill="#c6e3ff"/><circle cx="156" cy="28" r="1.8" fill="#fff"/><circle cx="192" cy="120" r="1" fill="#d9eaff"/><circle cx="112" cy="154" r="1.3" fill="#fff"/></pattern>
+   <clipPath id="waterClip"><path d="M0 785 Q260 760 520 790T1040 785T1560 780T1920 790V1200H0Z"/></clipPath>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#skyHD)"/>
+  <rect width="1920" height="760" fill="url(#starsHD)" opacity=".95"/>
+  <g fill="#fff"><circle cx="170" cy="170" r="2"/><circle cx="360" cy="285" r="1.7"/><circle cx="520" cy="110" r="2.2"/><circle cx="770" cy="250" r="1.5"/><circle cx="960" cy="120" r="2"/><circle cx="1120" cy="300" r="1.8"/><circle cx="1480" cy="130" r="2"/><circle cx="1780" cy="320" r="1.6"/><circle cx="1840" cy="90" r="2"/></g>
+  <g stroke="#e4f3ff" stroke-width="2" opacity=".9"><path d="M250 110v26m-13-13h26M850 165v22m-11-11h22M1630 280v30m-15-15h30M1360 90v18m-9-9h18"/></g>
+  <g fill="#9dcaff" opacity=".32"><circle cx="620" cy="210" r="2"/><circle cx="690" cy="245" r="3"/><circle cx="745" cy="190" r="2"/><circle cx="805" cy="230" r="2.5"/><circle cx="900" cy="190" r="2"/></g>
+  <circle cx="1510" cy="285" r="150" fill="#4b8ac7" opacity=".18"/>
+  <circle cx="1510" cy="285" r="126" fill="url(#moonHD)"/>
+  <g fill="#b8c9df" opacity=".58"><circle cx="1465" cy="235" r="19"/><circle cx="1555" cy="250" r="13"/><circle cx="1530" cy="325" r="24"/><circle cx="1472" cy="340" r="10"/><circle cx="1580" cy="300" r="8"/><circle cx="1500" cy="190" r="7"/></g>
+  <g fill="none" stroke="#fff" opacity=".28"><circle cx="1510" cy="285" r="116"/><circle cx="1510" cy="285" r="108"/></g>
+  <path d="M0 710L120 590 240 670 390 500 520 650 700 450 850 670 1030 510 1190 680 1370 500 1530 650 1710 470 1920 650V900H0Z" fill="url(#mountainBack)"/>
+  <path d="M0 700L120 590 240 670 390 500 520 650 700 450 850 670 1030 510 1190 680 1370 500 1530 650 1710 470 1920 650" fill="none" stroke="#8cb9e5" stroke-width="4" opacity=".55"/>
+  <g fill="#b9d4ef" opacity=".72"><path d="M390 500l-42 65 43-22 35 38-20-61z"/><path d="M700 450l-55 82 54-28 52 54-30-84z"/><path d="M1030 510l-44 64 48-24 38 43-19-65z"/><path d="M1370 500l-42 65 44-24 38 43-19-67z"/><path d="M1710 470l-48 72 48-24 42 47-22-75z"/></g>
+  <path d="M0 785L180 675 340 770 520 640 700 800 920 650 1110 790 1300 650 1480 790 1680 650 1920 780V1200H0Z" fill="url(#mountainFront)"/>
+  <g fill="none" stroke="#4c82b4" stroke-width="3" opacity=".42"><path d="M0 785L180 675 340 770 520 640 700 800 920 650 1110 790 1300 650 1480 790 1680 650 1920 780"/><path d="M520 640l-80 105 85-38 90 86M920 650l-88 120 92-48 88 68M1300 650l-75 115 82-45 82 70"/></g>
+  <path d="M0 785Q260 760 520 790T1040 785T1560 780T1920 790V1200H0Z" fill="url(#waterHD)"/>
+  <g clip-path="url(#waterClip)" opacity=".65">
+   <path d="M1430 420h160l-35 510h-90z" fill="url(#reflectionHD)"/>
+   <g stroke="#b9ddff" stroke-linecap="round"><path d="M1450 815h120M1460 835h100M1440 855h140M1470 878h90M1425 900h170M1455 925h110M1435 950h150M1470 980h90" stroke-width="5" opacity=".48"/><path d="M0 810h600M80 838h420M220 866h330M1080 820h220M1050 850h300M100 900h510M850 930h250M1210 965h420M40 1000h650M980 1040h550M240 1080h500M1120 1120h650" stroke-width="2" opacity=".35"/></g>
+   <g stroke="#72b9f5" stroke-width="2" opacity=".35"><path d="M0 875h900M700 895h440M1180 915h740M0 960h550M850 990h500M300 1030h900M0 1100h760"/></g>
   </g>
-  <g stroke="#dceaff" stroke-width="2" opacity=".8"><path d="M330 135v12m-6-6h12M980 255v10m-5-5h10M1260 90v12m-6-6h12"/></g>
-  <circle cx="1270" cy="250" r="92" fill="#f4e9c8"/>
-  <circle cx="1238" cy="220" r="14" fill="#d9d0b8"/><circle cx="1302" cy="278" r="19" fill="#ddd3ba"/><circle cx="1298" cy="205" r="8" fill="#d9d0b8"/>
-  <path d="M0 650L190 500 330 610 510 430 710 650 900 490 1080 650 1260 470 1450 640 1600 520V1000H0Z" fill="#142c4b"/>
-  <path d="M0 730L220 610 410 735 650 560 860 750 1080 610 1280 760 1460 620 1600 710V1000H0Z" fill="#0d2039"/>
-  <path d="M0 825Q250 750 470 830T900 820T1320 800T1600 830V1000H0Z" fill="#09182c"/>
-  <path d="M0 900Q300 840 600 900T1200 890T1600 900V1000H0Z" fill="#061222"/>
-  <g fill="#b8d5ff" opacity=".8"><circle cx="180" cy="780" r="2"/><circle cx="330" cy="850" r="2"/><circle cx="1110" cy="790" r="2"/><circle cx="1430" cy="850" r="2"/></g>
+  <g fill="#ffd58a"><circle cx="150" cy="750" r="4"/><circle cx="185" cy="740" r="3"/><circle cx="230" cy="756" r="3"/><circle cx="1710" cy="730" r="4"/><circle cx="1750" cy="720" r="3"/><circle cx="1810" cy="742" r="4"/><circle cx="1860" cy="728" r="3"/></g>
+  <g fill="#102c48" stroke="#244d72" stroke-width="3"><path d="M0 0h65v730H0z"/><path d="M25 170Q120 60 260 115Q180 10 65 55Q20 75 25 170Z"/><path d="M0 260Q110 150 210 200Q130 90 30 150Z"/></g>
+  <g fill="#1c5b91" stroke="#4a91c5" stroke-width="2"><path d="M30 110q70-90 140-25q-70 5-100 65z"/><path d="M80 180q85-70 150 0q-90-10-120 55z"/><path d="M15 300q85-80 160-10q-85 0-120 60z"/></g>
+  <g fill="#6e9fc5" opacity=".65"><path d="M0 1110l180-95 140 185H0z"/><path d="M1520 1200l160-120 240 120z"/></g>
+  <g fill="#8cc8f4" opacity=".7"><circle cx="85" cy="1060" r="3"/><circle cx="260" cy="1130" r="2"/><circle cx="1790" cy="1080" r="3"/></g>
  </svg>
 </div>
 
